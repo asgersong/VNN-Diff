@@ -1,15 +1,17 @@
 import torch
 import torch.nn as nn
-import vnn
+
+from vnn.variational import VariationalLinear
+
 try:
     from ..functions import get_timestep_embedding
-    from ..modules import Linear, Sequential
+    from ..modules import Sequential
 except ImportError:
     import sys
     from pathlib import Path
     sys.path.append(str(Path(__file__).resolve().parents[2]))
     from ddpm_torch.functions import get_timestep_embedding
-    from ddpm_torch.modules import Linear, Sequential
+    from ddpm_torch.modules import Sequential
 
 DEFAULT_NORMALIZER = nn.LayerNorm
 DEFAULT_NONLINEARITY = nn.LeakyReLU(negative_slope=0.02, inplace=True)
@@ -22,12 +24,12 @@ class TemporalLayer(nn.Module):
     def __init__(self, in_features, out_features, temporal_features):
         super(TemporalLayer, self).__init__()
         self.norm1 = self.normalize(in_features)
-        self.fc1 = Linear(in_features, out_features, bias=False)
+        self.fc1 = VariationalLinear(in_features, out_features, bias=False)
         self.norm2 = self.normalize(out_features)
-        self.fc2 = Linear(out_features, out_features, bias=False)
-        self.enc = Linear(temporal_features, out_features)
+        self.fc2 = VariationalLinear(out_features, out_features, bias=False)
+        self.enc = VariationalLinear(temporal_features, out_features)
 
-        self.skip = nn.Identity() if in_features == out_features else Linear(in_features, out_features, bias=False)
+        self.skip = nn.Identity() if in_features == out_features else VariationalLinear(in_features, out_features, bias=False)
 
     def forward(self, x, t_emb):
         out = self.fc1(self.nonlinearity(self.norm1(x)))
@@ -44,13 +46,13 @@ class Decoder(nn.Module):
     def __init__(self, in_features, mid_features, num_temporal_layers):
         super(Decoder, self).__init__()
 
-        self.in_fc = Linear(in_features, mid_features, bias=False)
+        self.in_fc = VariationalLinear(in_features, mid_features, bias=False)
         self.temp_fc = Sequential(*([TemporalLayer(
             mid_features, mid_features, mid_features), ] * num_temporal_layers))
         self.out_norm = self.normalize(mid_features)
-        self.out_fc = Linear(mid_features, in_features)
+        self.out_fc = VariationalLinear(mid_features, in_features)
         self.t_proj = nn.Sequential(
-            Linear(mid_features, mid_features),
+            VariationalLinear(mid_features, mid_features),
             self.nonlinearity)
         self.mid_features = mid_features
 
