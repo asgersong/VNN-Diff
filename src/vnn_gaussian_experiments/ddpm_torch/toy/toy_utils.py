@@ -69,8 +69,19 @@ class Trainer:
             nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=self.grad_norm)
         self.optimizer.step()
         self.stats.update(B, loss=loss.item() * B)
+        # if self.args.log_results:
+        #     wandb.log({"loss": loss.item()})
+
+        # log VNN stats if available, and optionally log overall curves for mu and sigma
         if self.args.log_results:
-            wandb.log({"loss": loss.item()})
+            stats = getattr(self.model, "vnn_stats", {})
+            log = {"loss": loss.item()}
+            log.update(stats)
+            mus    = [v for k, v in stats.items() if k.startswith("mu/")]
+            sigmas = [v for k, v in stats.items() if k.startswith("sigma/")]
+            if mus:    log["mu/mean"]    = sum(mus) / len(mus)
+            if sigmas: log["sigma/mean"] = sum(sigmas) / len(sigmas)
+            wandb.log(log)
 
     def train(self, evaluator=None, chkpt_path=None, image_dir=None, **plot_kwargs):
 
