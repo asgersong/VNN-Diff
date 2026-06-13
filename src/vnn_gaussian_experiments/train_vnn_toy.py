@@ -125,6 +125,20 @@ def main():
         model = Decoder(in_features, mid_features, args.num_temporal_layers)
         model.to(device)
 
+        # track mu/sigma activations per variational layer
+        model.vnn_stats = {}
+
+        def _make_hook(layer_name, kind):
+            def hook(_module, _inp, out):
+                model.vnn_stats[f"{kind}/{layer_name}"] = out.abs().mean().item()
+            return hook
+
+        for layer_name, m in model.named_modules():
+            if type(m).__name__ == "VariationalLinear":
+                m.means.register_forward_hook(_make_hook(layer_name, "mu"))
+                if m.stds is not None:
+                    m.stds.register_forward_hook(_make_hook(layer_name, "sigma"))
+
         # training parameters
         lr = args.lr
         beta1, beta2 = args.beta1, args.beta2
