@@ -82,3 +82,6 @@ dmypy.json
 
 # Logs
 *.log
+
+# Generated Shapes datasets
+external/diffusion-model-hallucination/supplementary/Shapes/simple-datasets/
