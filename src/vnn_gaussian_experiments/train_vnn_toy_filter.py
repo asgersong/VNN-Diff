@@ -50,6 +50,8 @@ def parse_arguments():
     
     parser.add_argument("--filter_type", default="random", type=str)
     parser.add_argument("--start_timestep_var", default=10, type=int)
+    parser.add_argument("--start_gen", default=0, type=int, help="generation to start from (resume/extend an existing run)")
+    parser.add_argument("--store_name", default="", type=str, help="override the derived run-dir name (to extend an existing run)")
 
     parser.add_argument("--wandb_project_name", default="synthetic", type=str)
     parser.add_argument("--wandb_entity", default="cmu-research", type=str)
@@ -67,11 +69,12 @@ def main():
         dataset_name = args.dataset + f"_{args.num_modes}_" + "".join([str(mode) for mode in args.modes])
     else:
         dataset_name = args.dataset
-    args.store_name = "_".join([
-        dataset_name, str(args.size), "g",str(args.generations),"e",str(args.epochs), f"t{args.timesteps}", f"m{args.mid_features}",
-        f"nl{args.num_temporal_layers}", f"b{args.beta_schedule}", 'filter', args.filter_type,
-        f"seed{args.seed}", args.exp_str
-    ])
+    if not args.store_name:
+        args.store_name = "_".join([
+            dataset_name, str(args.size), "g",str(args.generations),"e",str(args.epochs), f"t{args.timesteps}", f"m{args.mid_features}",
+            f"nl{args.num_temporal_layers}", f"b{args.beta_schedule}", 'filter', args.filter_type,
+            f"seed{args.seed}", args.exp_str
+        ])
     # set seed
     seed_all(args.seed)
     print(args)
@@ -94,7 +97,7 @@ def main():
     if not os.path.exists(chkpt_dir):
         os.makedirs(chkpt_dir)
 
-    for gen in range(args.generations): 
+    for gen in range(args.start_gen, args.generations):
         if args.log_results:
             wandb.log({'gen':gen})
         print("Generation: ", gen)
