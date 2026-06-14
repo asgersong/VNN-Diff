@@ -248,7 +248,7 @@ def main():
     device = torch.device('cuda')
     args.device = device
 
-    image_folder = 'simple-datasets/simple-shapes-new2'
+    image_folder = 'simple-datasets/simple-shapes-train'
     label_file = 'meta_data.npz'
     transform = transforms.Compose([
         transforms.ToTensor(),
@@ -283,7 +283,7 @@ def main():
     train_acc = test(model, train_loader, device)
     print(f"Test Accuracy: {acc}")
     print(f"Train Accuracy: {train_acc}")
-    new_image_folder = 'simple-datasets/simple-shapes-new3'
+    new_image_folder = 'simple-datasets/simple-shapes-test'
     label_file = 'meta_data.npz'
     transform = transforms.Compose([
         transforms.ToTensor(),

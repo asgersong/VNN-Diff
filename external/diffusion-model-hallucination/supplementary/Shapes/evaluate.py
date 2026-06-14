@@ -111,8 +111,8 @@ def evaluate_synthetic_data(X, Y, gen, args, filtered=False):
         generated_train_dataset = CustomDataset(X, Y, tf)
     elif args.dataset=="simple-shapes":
         tf = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
-        image_folder = 'simple-datasets/simple-shapes-new2'
-        test_folder = 'simple-datasets/simple-shapes-new3'
+        image_folder = 'simple-datasets/simple-shapes-train'
+        test_folder = 'simple-datasets/simple-shapes-test'
         label_file = 'meta_data.npz'
         original_train_dataset = CustomShapeDataset(image_folder, label_file, transform=tf)
         test_dataset = CustomShapeDataset(test_folder,label_file, transform=tf)
