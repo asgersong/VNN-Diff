@@ -30,7 +30,7 @@ from analyse import classify_simple_shapes_cv
 from utils import get_data_inverse_scaler
 from torchvision import transforms
 import pickle
-from filter import filter_by_reconstruction, filter_by_likelihood, filter_function
+from filter import filter_by_reconstruction, filter_function
 
 #from analyse import interpolate, forward_diffusion_example
 #from analyse import generate_samples_and_capture_features
@@ -738,6 +738,116 @@ def sample_N_images_save(
     samples = np.clip((127.5 * (samples + 1)), 0, 255).astype(np.uint8)
     return (samples, np.concatenate(labels) if args.class_cond else None, eps_final)
 
+def _save_batch_trajectory(
+    traj_dir, gen, rank, batch_idx, gen_images,
+    all_pred_x0, all_pred_xt, all_pred_eps, all_final, all_t, all_noise,
+):
+    """Stack one batch's full per-step trajectory lists and write them to an .npz.
+
+    Arrays are shaped [T, B, C, H, W] (noise is [T-1, B, C, H, W], one shorter
+    since the final step adds no noise). `t` holds the actual diffusion timestep
+    for each step. `images` holds the final generated images (uint8) so each
+    shard is self-contained / matchable.
+    """
+    x0 = np.stack(all_pred_x0, axis=0)
+    xt = np.stack(all_pred_xt, axis=0)
+    eps = np.stack(all_pred_eps, axis=0)
+    x_prev = np.stack(all_final, axis=0)
+    t = np.array(all_t)
+    noise = np.stack(all_noise, axis=0) if len(all_noise) > 0 else np.zeros(0, dtype=np.float32)
+
+    imgs = np.clip(
+        127.5 * (gen_images.detach().cpu().numpy().transpose(0, 2, 3, 1) + 1), 0, 255
+    ).astype(np.uint8)
+
+    np.savez(
+        os.path.join(traj_dir, f"gen{gen}_rank{rank}_batch{batch_idx}.npz"),
+        pred_x0=x0,
+        pred_xt=xt,
+        pred_eps=eps,
+        x_prev=x_prev,
+        noise=noise,
+        t=t,
+        images=imgs,
+    )
+
+
+def sample_N_images_traj(
+    N,
+    model,
+    diffusion,
+    xT=None,
+    sampling_steps=250,
+    batch_size=64,
+    num_channels=3,
+    image_size=32,
+    num_classes=None,
+    args=None,
+    gen=0,
+    traj_dir=None,
+):
+    """Like sample_N_images, but additionally saves the full reverse-process
+    trajectory (pred_x0, pred_xt, pred_eps, x_prev, noise, t) for the sampled
+    images. Each rank writes its own shards under traj_dir (no all_gather of the
+    large trajectory tensors); the final images/labels are gathered and returned
+    exactly like sample_N_images so the rest of the pipeline is unchanged.
+    """
+    samples, labels, num_samples = [], [], 0
+    num_processes, group = dist.get_world_size(), dist.group.WORLD
+    rank = dist.get_rank()
+    if traj_dir is not None:
+        if rank == 0:
+            os.makedirs(traj_dir, exist_ok=True)
+        dist.barrier()
+    batch_idx = 0
+    while num_samples < N:
+        # fresh starting noise per batch so the saved set is diverse
+        xT_batch = (
+            torch.randn(batch_size, num_channels, image_size, image_size)
+            .float()
+            .to(args.device)
+            if xT is None
+            else xT
+        )
+        if args.class_cond:
+            y = torch.arange(0, num_classes, dtype=torch.int64).to(args.device)
+            y = y.repeat(int(batch_size / y.shape[0]))
+        else:
+            y = None
+        (
+            gen_images,
+            _gen_steps,
+            all_pred_x0,
+            all_pred_xt,
+            all_pred_eps,
+            all_final,
+            all_t,
+            all_noise,
+        ) = diffusion.sample_from_reverse_process_save(
+            model, xT_batch, sampling_steps, {"y": y}, args.ddim
+        )
+
+        if traj_dir is not None:
+            _save_batch_trajectory(
+                traj_dir, gen, rank, batch_idx, gen_images,
+                all_pred_x0, all_pred_xt, all_pred_eps, all_final, all_t, all_noise,
+            )
+
+        samples_list = [torch.zeros_like(gen_images) for _ in range(num_processes)]
+        if args.class_cond:
+            labels_list = [torch.zeros_like(y) for _ in range(num_processes)]
+            dist.all_gather(labels_list, y, group)
+            labels.append(torch.cat(labels_list).detach().cpu().numpy())
+        dist.all_gather(samples_list, gen_images, group)
+        samples.append(torch.cat(samples_list).detach().cpu().numpy())
+        num_samples += len(xT_batch) * num_processes
+        batch_idx += 1
+
+    samples = np.concatenate(samples).transpose(0, 2, 3, 1)[:N]
+    samples = np.clip((127.5 * (samples + 1)), 0, 255).astype(np.uint8)
+    return (samples, np.concatenate(labels) if args.class_cond else None)
+
+
 def main():
     parser = argparse.ArgumentParser("Minimal implementation of diffusion models")
     # diffusion model
@@ -817,6 +927,15 @@ def main():
         "--evaluate_only",
         action="store_true",
         default=False)
+    # trajectory saving (saves per-step pred_x0/pred_xt/pred_eps/x_prev/noise/t
+    # for the sampled images during the recursive-training loop)
+    parser.add_argument(
+        "--save_trajectories",
+        action="store_true",
+        default=False,
+        help="Save the full per-step reverse-process trajectories "
+        "(pred_x0/pred_xt/pred_eps/x_prev/noise/t) for each generation's samples",
+    )
 
     # setup
     args = parser.parse_args()
@@ -832,7 +951,7 @@ def main():
     if args.local_rank == 0:
         print(args)
         if not os.path.exists(args.save_dir):
-             os.mkdir(args.save_dir)
+             os.makedirs(args.save_dir, exist_ok=True)
 
     if args.log_results and args.local_rank==0:
         wandb.init(project="synthetic",
@@ -917,7 +1036,7 @@ def main():
         print(f"Number of Sampled Images: {len(sampled_images)}")
         labels = data_dict['Y']
         if not os.path.exists(args.save_dir):
-            os.mkdir(args.save_dir)
+            os.makedirs(args.save_dir, exist_ok=True)
         #evaluate_synthetic_data(sampled_images, labels, gen, args)
         model = unets.__dict__[args.arch](
             image_size=metadata.image_size,
@@ -1115,18 +1234,34 @@ def main():
         # if args.filter_type == 'random':
         #     extra = 0
 
-        sampled_images, labels = sample_N_images(
-            args.num_sampled_images + extra,
-            model,
-            diffusion,
-            None,
-            args.sampling_steps,
-            200, # Batch Size
-            metadata.num_channels,
-            metadata.image_size,
-            metadata.num_classes,
-            args,
-        )
+        if args.save_trajectories:
+            sampled_images, labels = sample_N_images_traj(
+                args.num_sampled_images + extra,
+                model,
+                diffusion,
+                None,
+                args.sampling_steps,
+                500, # Batch Size (per-GPU sampling batch; raised from 200 for A40s)
+                metadata.num_channels,
+                metadata.image_size,
+                metadata.num_classes,
+                args,
+                gen=gen,
+                traj_dir=os.path.join(args.save_dir, "trajectories"),
+            )
+        else:
+            sampled_images, labels = sample_N_images(
+                args.num_sampled_images + extra,
+                model,
+                diffusion,
+                None,
+                args.sampling_steps,
+                500, # Batch Size (per-GPU sampling batch; raised from 200 for A40s)
+                metadata.num_channels,
+                metadata.image_size,
+                metadata.num_classes,
+                args,
+            )
         custom_dataset_idx = CustomDataset_idx(sampled_images, labels, transform=transforms.ToTensor())
         if args.local_rank==0 and args.dataset == 'compo-shapes':
             data_dict = {'X': [], 'Y': [], 'X_all':[]}
@@ -1206,9 +1341,11 @@ def main():
             data_dict['Y'] = np.zeros((len(filtered_sampled_images)))
             data_dict['Y_all'] = np.zeros((len(sampled_images)))
             np.savez(os.path.join(args.save_dir,f"gen_{gen}_generated_data_epoch_{args.epochs}-timesteps_{args.diffusion_steps}_sampling-steps_{args.sampling_steps}.npz"), **data_dict)
-            if args.local_rank==0:
-                evaluate_synthetic_data(filtered_sampled_images, data_dict['Y'], gen, args, filtered=True)
-                evaluate_synthetic_data(sampled_images, data_dict['Y_all'], gen, args, filtered=False)
+            # FID/FLD evaluation disabled: the paper does not use FID as a metric
+            # for the Shapes experiments. Original-author lines kept below.
+            # if args.local_rank==0:
+            #     evaluate_synthetic_data(filtered_sampled_images, data_dict['Y'], gen, args, filtered=True)
+            #     evaluate_synthetic_data(sampled_images, data_dict['Y_all'], gen, args, filtered=False)
             try:
            #if 1:
                random_indices = np.random.choice(args.num_sampled_images, 50, replace=False)
@@ -1223,6 +1360,11 @@ def main():
         #    evaluate_synthetic_data(sampled_images, labels, gen, args)
         #except Exception as e:
         #    print(f"Skipping eval {e}")
+
+        # Sync all ranks at the end of each generation: ranks that skip the
+        # rank-0-only post-processing must not exit early and tear down the
+        # process group while rank 0 is still working.
+        dist.barrier()
 
 
 if __name__ == "__main__":
