@@ -29,7 +29,12 @@ def parse_arguments():
     parser.add_argument("--beta-end", default=0.2, type=float)
     parser.add_argument("--model-mean-type", choices=["mean", "x_0", "eps"], default="eps", type=str)
     parser.add_argument("--model-var-type", choices=["learned", "fixed-small", "fixed-large"], default="fixed-large", type=str)  # noqa
-    parser.add_argument("--loss-type", choices=["kl", "mse"], default="mse", type=str)
+    parser.add_argument("--loss-type", choices=["kl", "mse", "vnn_mc"], default="mse", type=str)
+    # VNN Monte-Carlo objective settings (only used when --loss-type vnn_mc)
+    parser.add_argument("--mc-samples", default=8, type=int, help="K stochastic forward passes per step")
+    parser.add_argument("--mc-var-floor", default=1e-6, type=float, help="lower clamp on empirical variance")
+    parser.add_argument("--mc-logvar-coef", default=0.0, type=float, help="weight on 0.5*log(var) term; 0.0 omits it")
+    parser.add_argument("--mc-sampling", choices=["stochastic", "deterministic"], default="stochastic", type=str)
     parser.add_argument("--image-dir", default="./images/train", type=str)
     parser.add_argument("--exp_str", default="0", type=str)
     parser.add_argument("--chkpt-dir", default="./chkpts", type=str)
@@ -116,8 +121,12 @@ def main():
         model_mean_type = args.model_mean_type
         model_var_type = args.model_var_type
         loss_type = args.loss_type
+        if loss_type == "vnn_mc":
+            assert model_mean_type == "mean", \
+                "--loss-type vnn_mc requires --model-mean-type mean (network predicts x_{t-1})"
         diffusion = GaussianDiffusion(
-            betas=betas, model_mean_type=model_mean_type, model_var_type=model_var_type, loss_type=loss_type)
+            betas=betas, model_mean_type=model_mean_type, model_var_type=model_var_type, loss_type=loss_type,
+            num_mc_samples=args.mc_samples, mc_var_floor=args.mc_var_floor, mc_logvar_coef=args.mc_logvar_coef)
 
         # model parameters
         out_features = 2 * in_features if model_var_type == "learned" else in_features

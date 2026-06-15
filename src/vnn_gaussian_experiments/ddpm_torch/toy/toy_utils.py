@@ -87,8 +87,16 @@ class Trainer:
 
         def sample_fn(n):
             shape = (n,) + self.shape
-            sample = self.diffusion.p_sample(
-                denoise_fn=self.model, shape=shape, device=self.device, noise=None)
+            if self.diffusion.loss_type == "vnn_mc":
+                stochastic = getattr(self.args, "mc_sampling", "stochastic") == "stochastic"
+                sample, var_traj = self.diffusion.p_sample_mc(
+                    denoise_fn=self.model, shape=shape, device=self.device,
+                    noise=None, stochastic=stochastic, return_var_traj=True)
+                # stash the most recent reverse-process variance trajectory for logging
+                self._last_var_traj = var_traj
+            else:
+                sample = self.diffusion.p_sample(
+                    denoise_fn=self.model, shape=shape, device=self.device, noise=None)
             return sample.cpu().numpy()
 
         for e in range(self.start_epoch, self.epochs):
@@ -107,6 +115,7 @@ class Trainer:
                             eval_results = evaluator.eval(sample_fn)
                         if self.args.log_results:
                             wandb.log(self.current_stats)
+                            self._log_var_traj()
 
                     x_gen = eval_results.pop("x_gen", None)
                     if x_gen is not None and image_dir:
@@ -135,6 +144,25 @@ class Trainer:
             eval_results = evaluator.eval(sample_fn)
         x_gen = eval_results.pop("x_gen", None)
         return x_gen
+
+    def _log_var_traj(self):
+        # Log the reverse-process empirical variance trajectory captured during the
+        # last sampling pass (only populated for loss_type == "vnn_mc").
+        vt = getattr(self, "_last_var_traj", None)
+        if not vt:
+            return
+        T = self.diffusion.timesteps
+        # var_traj[i] corresponds to reverse step ti = T-1-i (so timestep counts down)
+        data = [[T - 1 - i, v] for i, v in enumerate(vt)]
+        table = wandb.Table(data=data, columns=["timestep", "var_pred"])
+        wandb.log({
+            f"var_traj_{self.gen}": wandb.plot.line(
+                table, "timestep", "var_pred",
+                title="Reverse-process empirical variance"),
+            "var_traj/last_step": vt[-1],   # variance at the final denoising step (t->0)
+            "var_traj/mean": sum(vt) / len(vt),
+            "var_traj/max": max(vt),
+        })
 
     @property
     def current_stats(self):

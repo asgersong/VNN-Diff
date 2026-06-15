@@ -47,6 +47,14 @@ class GaussianDiffusion:
         self.model_var_type = model_var_type
         self.loss_type = loss_type
 
+        # VNN Monte-Carlo settings (only used when loss_type == "vnn_mc").
+        # num_mc_samples: number of stochastic forward passes K per step.
+        # mc_var_floor:   lower clamp on empirical variance (avoids div-by-zero).
+        # mc_logvar_coef: weight on the 0.5*log(var) calibration term; 0.0 omits it.
+        self.num_mc_samples = kwargs.get("num_mc_samples", 8)
+        self.mc_var_floor = kwargs.get("mc_var_floor", 1e-6)
+        self.mc_logvar_coef = kwargs.get("mc_logvar_coef", 0.0)
+
         self.timesteps = len(betas)
         print("Timesteps:", self.timesteps)
 
@@ -174,7 +182,55 @@ class GaussianDiffusion:
             t.fill_(ti)
             x_t = self.p_sample_step(denoise_fn, x_t, t, generator=rng)
         return x_t
-    
+
+    # VNN Monte-Carlo sampling (loss_type == "vnn_mc")
+
+    def p_sample_step_mc(
+            self, denoise_fn, x_t, t, stochastic=True, generator=None, return_pred=False):
+        # K stochastic forward passes; network output is the predicted x_{t-1} (mean).
+        preds = torch.stack(
+            [denoise_fn(x_t, t) for _ in range(self.num_mc_samples)], dim=0)  # (K,B,D)
+        mu_pred = preds.mean(dim=0)
+        var_pred = preds.var(dim=0, unbiased=False).clamp(min=self.mc_var_floor)
+        nonzero_mask = (t > 0).reshape((-1,) + (1,) * (x_t.ndim - 1)).to(x_t)
+        if stochastic:
+            # The VNN's own empirical variance is the reverse-process noise.
+            noise = torch.empty_like(x_t).normal_(generator=generator)
+            sample = mu_pred + nonzero_mask * var_pred.sqrt() * noise
+        else:
+            sample = mu_pred
+        if return_pred:
+            pred_x_0 = self._pred_x_0_from_mean(x_t=x_t, mean=mu_pred, t=t)
+            return sample, pred_x_0, var_pred
+        return sample
+
+    @torch.inference_mode()
+    def p_sample_mc(
+            self, denoise_fn, shape=None, device=torch.device("cpu"),
+            noise=None, seed=None, stochastic=True, return_var_traj=False):
+        B = (shape or noise.shape)[0]
+        t = torch.empty((B, ), dtype=torch.int64, device=device)
+        rng = None
+        if seed is not None:
+            rng = torch.Generator(device).manual_seed(seed)
+        if noise is None:
+            x_t = torch.empty(shape, device=device).normal_(generator=rng)
+        else:
+            x_t = noise.to(device)
+        var_traj = []
+        for ti in range(self.timesteps - 1, -1, -1):
+            t.fill_(ti)
+            if return_var_traj:
+                x_t, _, var_pred = self.p_sample_step_mc(
+                    denoise_fn, x_t, t, stochastic=stochastic, generator=rng, return_pred=True)
+                var_traj.append(var_pred.mean().item())
+            else:
+                x_t = self.p_sample_step_mc(
+                    denoise_fn, x_t, t, stochastic=stochastic, generator=rng)
+        if return_var_traj:
+            return x_t, var_traj
+        return x_t
+
     @torch.inference_mode()
     def p_sample_save_all(self, denoise_fn, shape=None, device=torch.device("cpu"), noise=None, seed=None):
         B = (shape or noise.shape)[0]
@@ -260,6 +316,28 @@ class GaussianDiffusion:
                 raise NotImplementedError(self.model_mean_type)
             model_out = denoise_fn(x_t, t)
             losses = flat_mean((target - model_out).pow(2))
+        elif self.loss_type == "vnn_mc":
+            # VNN empirical-variance objective.
+            # The network predicts x_{t-1} directly (model_mean_type == "mean"),
+            # and the reverse-process variance is estimated by Monte-Carlo over the
+            # VNN's intrinsic stochasticity instead of a fixed beta-derived constant.
+            assert self.model_mean_type == "mean", \
+                "loss_type='vnn_mc' requires model_mean_type='mean' (network predicts x_{t-1})"
+            assert self.model_var_type != "learned"
+            # True x_{t-1} == posterior mean q(x_{t-1}|x_t,x_0) (== DDPM Eq.10 given true eps)
+            target = self.q_posterior_mean_var(x_0=x_0, x_t=x_t, t=t)[0]
+            # K stochastic forward passes; each samples fresh VNN noise z.
+            preds = torch.stack(
+                [denoise_fn(x_t, t) for _ in range(self.num_mc_samples)], dim=0)  # (K,B,D)
+            mu_pred = preds.mean(dim=0)
+            var_pred = preds.var(dim=0, unbiased=False).clamp(min=self.mc_var_floor)
+            se = (target - mu_pred).pow(2)
+            # inverse-variance weighted MSE
+            loss_elem = 0.5 * se / var_pred
+            # --- calibration / log-variance term: OMITTED for first run ---
+            # full term would be: loss_elem = loss_elem + 0.5 * torch.log(var_pred)
+            loss_elem = loss_elem + self.mc_logvar_coef * 0.5 * torch.log(var_pred)  # coef=0.0 => no-op
+            losses = flat_mean(loss_elem)
         else:
             raise NotImplementedError(self.loss_type)
 
