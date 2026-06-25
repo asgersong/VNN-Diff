@@ -325,19 +325,18 @@ class GaussianDiffusion:
                 "loss_type='vnn_mc' requires model_mean_type='mean' (network predicts x_{t-1})"
             assert self.model_var_type != "learned"
             # True x_{t-1} == posterior mean q(x_{t-1}|x_t,x_0) (== DDPM Eq.10 given true eps)
-            target = self.q_posterior_mean_var(x_0=x_0, x_t=x_t, t=t)[0]
+            # Target Gaussian = true reverse posterior q(x_{t-1}|x_t,x_0):
+            # mu = t[0] (posterior_mean), covar = diag(t[1]) (posterior_var).
+            # t[2] is the clipped log of t[1] (== log(t[1]) for t>=1, finite at t=0).
+            target_mean, target_var, target_logvar = self.q_posterior_mean_var(x_0=x_0, x_t=x_t, t=t)
             # K stochastic forward passes; each samples fresh VNN noise z.
             preds = torch.stack(
                 [denoise_fn(x_t, t) for _ in range(self.num_mc_samples)], dim=0)  # (K,B,D)
             mu_pred = preds.mean(dim=0)
             var_pred = preds.var(dim=0, unbiased=False).clamp(min=self.mc_var_floor)
-            se = (target - mu_pred).pow(2)
-            # inverse-variance weighted MSE
-            loss_elem = 0.5 * se / var_pred
-            # --- calibration / log-variance term: OMITTED for first run ---
-            # full term would be: loss_elem = loss_elem + 0.5 * torch.log(var_pred)
-            loss_elem = loss_elem + self.mc_logvar_coef * 0.5 * torch.log(var_pred)  # coef=0.0 => no-op
-            losses = flat_mean(loss_elem)
+            # KL(target || predicted) between the two diagonal Gaussians.
+            kl = normal_kl(target_mean, target_logvar, mu_pred, torch.log(var_pred))
+            losses = flat_mean(kl)
         else:
             raise NotImplementedError(self.loss_type)
 
