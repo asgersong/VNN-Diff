@@ -237,6 +237,23 @@ class GaussianDiffusion:
         output = torch.where(t.to(kl.device) > 0, kl, decoder_nll)
         return (output, pred_x_0) if return_pred else output
 
+    def _loss_term_vnn(self, denoise_fn, x_0, x_t, t, clip_denoised, return_pred):
+        # calculate L_t
+        # t = 0: negative log likelihood of decoder, -\log p(x_0 | x_1)
+        # t > 0: variational lower bound loss term, KL term
+        true_mean, _, true_logvar = self.q_posterior_mean_var(x_0=x_0, x_t=x_t, t=t)
+        model_mean, _, model_logvar, pred_x_0 = self.p_mean_var(
+            denoise_fn, x_t=x_t, t=t, clip_denoised=clip_denoised, return_pred=True)
+
+        # Both kl and decoder_nll are computed for the entire batch before torch.where discards the unused one per sample. 
+        # Minor waste, not a bug.
+        kl = normal_kl(true_mean, true_logvar, model_mean, model_logvar)
+        kl = flat_mean(kl) / math.log(2.)  # natural base to base 2
+        decoder_nll = discretized_gaussian_loglik(x_0, model_mean, log_scale=0.5 * model_logvar).neg()
+        decoder_nll = flat_mean(decoder_nll) / math.log(2.)
+        output = torch.where(t.to(kl.device) > 0, kl, decoder_nll)
+        return (output, pred_x_0) if return_pred else output
+
     def train_losses(self, denoise_fn, x_0, t, noise=None):
         if noise is None:
             noise = torch.randn_like(x_0)
@@ -260,6 +277,9 @@ class GaussianDiffusion:
                 raise NotImplementedError(self.model_mean_type)
             model_out = denoise_fn(x_t, t)
             losses = flat_mean((target - model_out).pow(2))
+        elif self.loss_type == "vnn_ddpm":
+            losses = self._loss_term_vnn(
+                denoise_fn, x_0=x_0, x_t=x_t, t=t, clip_denoised=False, return_pred=False)
         else:
             raise NotImplementedError(self.loss_type)
 

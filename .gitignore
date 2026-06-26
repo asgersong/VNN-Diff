@@ -82,3 +82,5 @@ dmypy.json
 
 # Logs
 *.log
+
+*.png
