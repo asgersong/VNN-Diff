@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+from contextlib import contextmanager
 
 from vnn.variational import VariationalLinear
 
@@ -15,6 +16,24 @@ except ImportError:
 
 DEFAULT_NORMALIZER = nn.LayerNorm
 DEFAULT_NONLINEARITY = nn.LeakyReLU(negative_slope=0.02, inplace=True)
+
+
+@contextmanager
+def sigma_off(module):
+    # noise-free pass: make every VariationalLinear add zero noise by switching it
+    # to global_std_mode="replace" (forward() then uses VariationalBase.GLOBAL_STD,
+    # which must be 0); restores the per-layer mode on exit
+    from vnn.variational import VariationalBase
+    assert VariationalBase.GLOBAL_STD == 0
+    layers = [m for m in module.modules() if isinstance(m, VariationalLinear)]
+    saved = [m.global_std_mode for m in layers]
+    for m in layers:
+        m.global_std_mode = "replace"
+    try:
+        yield module
+    finally:
+        for m, mode in zip(layers, saved):
+            m.global_std_mode = mode
 
 
 class TemporalLayer(nn.Module):

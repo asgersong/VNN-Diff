@@ -125,6 +125,9 @@ class Trainer:
                     results = dict()
                     results.update(self.current_stats)
                     results.update(eval_results)
+                    results.update({k: v for k, v in getattr(self.model, "vnn_stats", {}).items()
+                                    if k.startswith("vnn/")})
+                    print(f"epoch {e + 1}: " + "  ".join(f"{k}={v:.4g}" for k, v in results.items()), flush=True)
                         # t.set_postfix(results)
             # adjust learning rate every epoch before checkpoint
             self.scheduler.step()

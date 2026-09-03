@@ -29,7 +29,18 @@ def parse_arguments():
     parser.add_argument("--beta-end", default=0.2, type=float)
     parser.add_argument("--model-mean-type", choices=["mean", "x_0", "eps"], default="eps", type=str)
     parser.add_argument("--model-var-type", choices=["learned", "fixed-small", "fixed-large"], default="fixed-large", type=str)  # noqa
-    parser.add_argument("--loss-type", choices=["kl", "mse"], default="mse", type=str)
+    parser.add_argument("--loss-type", choices=["kl", "mse", "vnn_ddpm", "vnn_hybrid"], default="mse", type=str)
+    parser.add_argument("--mc-samples", default=16, type=int, help="stochastic passes per vnn_ddpm loss evaluation")
+    parser.add_argument("--mc-samples-eval", default=16, type=int, help="stochastic passes per reverse step at sampling time (vnn_ddpm)")
+    parser.add_argument("--vlb-weight", default=None, type=float, help="weight on the per-t bits-per-dim VLB term in vnn_hybrid; default timesteps/1000 (= 1 at T=1000, the paper's lambda=0.001 on the full sum)")
+    parser.add_argument("--vnn-floor", default=1e-6, type=float, help="constant variance floor for vnn_ddpm; must stay below min_t posterior variance")
+    parser.add_argument("--vnn-sample-mode", choices=["det-mean", "k-mean", "single", "epistemic"], default="det-mean", help="vnn reverse step: noise-free-pass mean + learned noise (det-mean; what vnn_hybrid trains), K-pass mean + learned noise (k-mean; what vnn_ddpm trains), one pass + learned noise, or one pass with no added noise")
+    parser.add_argument("--vnn-sample-split", action="store_true", help="use disjoint halves of the K passes for the mean and variance estimates in the vnn_ddpm loss")
+    parser.add_argument("--init-from", default="", type=str, help="checkpoint path; load model weights (only) before training")
+    parser.add_argument("--freeze-means", action="store_true", help="train only the stds-Linears of VariationalLinear layers; all other weights frozen")
+    parser.add_argument("--vnn-sigma-layers", choices=["all", "last"], default="all", help="which layers carry weight noise; 'last' disables stds everywhere except the output layer (deterministic trunk)")
+    parser.add_argument("--vnn-sigma-init", default=1.0, type=float, help="scale factor on stds-Linear weights at init; small values (e.g. 0.01) start the network near-deterministic while keeping every layer variational")
+    parser.add_argument("--vnn-mean-weight", choices=["schedule", "model"], default="schedule", help="weighting of the KL mean term: 1/beta_tilde (schedule; matches the kl baseline, no transient amplification) or 1/(floor+mc_var) (model; legacy exact-KL value)")
     parser.add_argument("--image-dir", default="./images/train", type=str)
     parser.add_argument("--exp_str", default="0", type=str)
     parser.add_argument("--chkpt-dir", default="./chkpts", type=str)
@@ -54,6 +65,21 @@ def parse_arguments():
     args = parser.parse_args()
     return args
 
+def vnn_tag(args):
+    # run-name tag for the vnn arms, e.g. vnnK16mws / vnnhybK16w0.5
+    if args.loss_type not in ("vnn_ddpm", "vnn_hybrid"):
+        return []
+    tag = ("vnnhyb" if args.loss_type == "vnn_hybrid" else "vnn") + f"K{args.mc_samples}"
+    if args.vnn_sigma_layers == "last":
+        tag += "L"
+    if args.vnn_sigma_init != 1.0:
+        tag += f"si{args.vnn_sigma_init:g}"
+    if args.loss_type == "vnn_ddpm" and args.vnn_mean_weight == "schedule":
+        tag += "mws"
+    if args.loss_type == "vnn_hybrid" and args.vlb_weight is not None:
+        tag += f"w{args.vlb_weight:g}"
+    return [tag]
+
 def main():
 
     args = parse_arguments()
@@ -66,6 +92,7 @@ def main():
     args.store_name = "_".join([
         dataset_name, str(args.size), "g",str(args.generations),"e",str(args.epochs), f"t{args.timesteps}", f"m{args.mid_features}",
         f"nl{args.num_temporal_layers}", f"b{args.beta_schedule}",
+    ] + vnn_tag(args) + [
         f"seed{args.seed}", args.exp_str
     ])
     # set seed
@@ -117,13 +144,52 @@ def main():
         model_var_type = args.model_var_type
         loss_type = args.loss_type
         diffusion = GaussianDiffusion(
-            betas=betas, model_mean_type=model_mean_type, model_var_type=model_var_type, loss_type=loss_type)
+            betas=betas, model_mean_type=model_mean_type, model_var_type=model_var_type, loss_type=loss_type,
+            mc_samples=args.mc_samples, mc_samples_eval=args.mc_samples_eval, vnn_floor=args.vnn_floor,
+            vnn_sample_mode=args.vnn_sample_mode, vnn_sample_split=args.vnn_sample_split,
+            vnn_mean_weight=args.vnn_mean_weight, vlb_weight=args.vlb_weight)
 
         # model parameters
         out_features = 2 * in_features if model_var_type == "learned" else in_features
         mid_features = args.mid_features
         model = Decoder(in_features, mid_features, args.num_temporal_layers)
         model.to(device)
+
+        if args.init_from:
+            init_path = os.path.expanduser(args.init_from)
+            try:
+                init_chkpt = torch.load(init_path, map_location=device)
+            except Exception:
+                init_chkpt = torch.load(init_path, map_location=device, weights_only=False)
+            model.load_state_dict(init_chkpt["model"] if "model" in init_chkpt else init_chkpt)
+            print(f"Initialized model weights from {init_path}")
+        if args.freeze_means:
+            for p in model.parameters():
+                p.requires_grad_(False)
+            unfrozen = 0
+            for m in model.modules():
+                if type(m).__name__ == "VariationalLinear" and m.stds is not None:
+                    for p in m.stds.parameters():
+                        p.requires_grad_(True)
+                        unfrozen += p.numel()
+            total = sum(p.numel() for p in model.parameters())
+            print(f"freeze-means: training {unfrozen}/{total} parameters (stds-Linears only)")
+        if args.vnn_sigma_layers == "last":
+            disabled = 0
+            for layer_name, m in model.named_modules():
+                if type(m).__name__ == "VariationalLinear" and layer_name != "out_fc":
+                    m.stds = None  # forward() then adds zero noise for this layer
+                    disabled += 1
+            print(f"vnn-sigma-layers=last: stds disabled on {disabled} layers; out_fc carries the noise")
+        if args.vnn_sigma_init != 1.0:
+            scaled = 0
+            with torch.no_grad():
+                for m in model.modules():
+                    if type(m).__name__ == "VariationalLinear" and m.stds is not None:
+                        for p in m.stds.parameters():
+                            p.mul_(args.vnn_sigma_init)
+                        scaled += 1
+            print(f"vnn-sigma-init: scaled stds weights of {scaled} layers by {args.vnn_sigma_init:g}")
 
         # track mu/sigma activations per variational layer
         model.vnn_stats = {}
