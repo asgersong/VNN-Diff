@@ -1,68 +1,12 @@
-[tool.poetry]
-name = "uncertainty-diffusion"
-version = "0.1.0"
-description = "Uncertainty-guided diffusion correction via variational neural networks"
-authors = ["asgersong"]
-readme = "README.md"
-packages = [{ include = "src" }]
-
-[tool.poetry.dependencies]
-# Python version — keep in sync with conda env
-python = "~3.10"
-
-# PyTorch — pinned to CUDA 12.6 build (keep in sync with conda env)
-torch = {version = "2.11.0+cu126", source = "pytorch-cu126"}
-torchvision = {version = "0.26.0+cu126", source = "pytorch-cu126"}
-torchaudio = {version = "2.11.0+cu126", source = "pytorch-cu126"}
-
-# Core ML
-accelerate = "^1.13.0"
-diffusers = "^0.37.1"
-timm = "^1.0.26"
-einops = "^0.8.2"
-safetensors = "^0.7.0"
-
-# Data & numerics
-numpy = "^2.2.6"
-scipy = "^1.15.3"
-pillow = "^11.0.0"
-matplotlib = "^3.10.0"
-
-# Config & logging
-wandb = "^0.25.1"
-pyyaml = "^6.0.3"
-tqdm = "^4.67.0"
-
-# HuggingFace ecosystem
-huggingface-hub = "^1.8.0"
-
-# Utilities
-requests = "^2.33.0"
-gitpython = "^3.1.46"
-scikit-learn = "^1.7.2"
-plotly = "^6.7.0"
-pandas = "^2.2"
-opencv-python = "^4.13.0.92"
-easydict = "^1.13"
-seaborn = "^0.13.2"
-fld = {git = "https://github.com/marcojira/fld.git"}
-vnn = "^0.2.0"
-
-[tool.poetry.group.eval.dependencies]
-# TF-based evaluator — only needed for FID/IS/sFID computation
-tensorflow = "^2.21.0"
-
-[tool.poetry.group.dev.dependencies]
-ipykernel = "^7.2.0"
-ipython = "^8.37.0"
-
-nbconvert = "^7.17.1"
-
-[[tool.poetry.source]]
-name = "pytorch-cu126"
-url = "https://download.pytorch.org/whl/cu126"
-priority = "explicit"
-
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vnndiff"
+version = "0.1.0"
+description = "Variational neural networks as an uncertainty signal for hallucinations in diffusion models"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["vnndiff"]
