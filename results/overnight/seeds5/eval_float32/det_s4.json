@@ -1,0 +1,117 @@
+{
+ "name": "det_s4",
+ "run_dir": "/home/ashp/VNN-Diff/research/overnight/seeds5/runs",
+ "config": {
+  "seed": 4,
+  "data": "/home/ashp/VNN-Diff/research/shapes_study/data/train.npz",
+  "epochs": 100,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "lr": 0.0001,
+  "ema": 0.9995,
+  "n_samples": 5500,
+  "sample_batch": 200,
+  "steps": 250,
+  "window": [
+   700,
+   850
+  ],
+  "posthoc": [
+   700,
+   850,
+   15
+  ],
+  "K": 0,
+  "model": "unet",
+  "noise": "all",
+  "learned_var": false,
+  "vlb_weight": 1.0,
+  "prior_kl": 0.0,
+  "prior_std": 0.3,
+  "save_every": 25,
+  "name": "det_s4"
+ },
+ "R": 8,
+ "P": 1,
+ "N": 1000,
+ "val": {
+  "mse_passes": [
+   0.00113124109338969
+  ],
+  "mse_mean_loss": 0.00113124109338969,
+  "mse_of_mean": 0.00113124109338969,
+  "spread": 0.0,
+  "by_t": [
+   {
+    "t_lo": 0,
+    "t_hi": 50,
+    "mse_mean_loss": 0.00495890760794282,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 50,
+    "t_hi": 200,
+    "mse_mean_loss": 0.000824711169116199,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 200,
+    "t_hi": 500,
+    "mse_mean_loss": 0.000333433534251526,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 500,
+    "t_hi": 800,
+    "mse_mean_loss": 0.0010434327414259315,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 800,
+    "t_hi": 1000,
+    "mse_mean_loss": 0.001763698412105441,
+    "spread": 0.0
+   }
+  ]
+ },
+ "train": {
+  "mse_passes": [
+   0.001154329744167626
+  ],
+  "mse_mean_loss": 0.001154329744167626,
+  "mse_of_mean": 0.001154329744167626,
+  "spread": 0.0,
+  "by_t": [
+   {
+    "t_lo": 0,
+    "t_hi": 50,
+    "mse_mean_loss": 0.006190418731421232,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 50,
+    "t_hi": 200,
+    "mse_mean_loss": 0.000840295513626188,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 200,
+    "t_hi": 500,
+    "mse_mean_loss": 0.00034736323868855834,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 500,
+    "t_hi": 800,
+    "mse_mean_loss": 0.0009908612119033933,
+    "spread": 0.0
+   },
+   {
+    "t_lo": 800,
+    "t_hi": 1000,
+    "mse_mean_loss": 0.0016575671033933759,
+    "spread": 0.0
+   }
+  ]
+ }
+}

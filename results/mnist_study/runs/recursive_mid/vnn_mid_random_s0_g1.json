@@ -1,0 +1,52 @@
+{
+ "config": {
+  "seed": 1000,
+  "data": "runs/recursive_mid/vnn_mid_random_s0_g0_kept.npz",
+  "epochs": 50,
+  "batch_size": 512,
+  "micro_batch": 128,
+  "lr": 0.0001,
+  "n_feat": 128,
+  "n_samples": 80000,
+  "sample_batch": 250,
+  "posthoc": [
+   200,
+   250,
+   10
+  ],
+  "posthoc_paper": [
+   100,
+   150,
+   10
+  ],
+  "K": 8,
+  "model": "vnn",
+  "prior_kl": 0.01,
+  "prior_std": 0.3,
+  "n_maps": 2000,
+  "noise": "mid",
+  "name": "vnn_mid_random_s0_g1",
+  "filter": "random",
+  "generations": 3,
+  "g0": "/home/ashp/VNN-Diff/research/mnist_study/runs/g0/vnn_mid_s0"
+ },
+ "loss_curve": [],
+ "resumed_from_pt": true,
+ "train_s": 0.0,
+ "sample_s": 36227.89990568161,
+ "metrics": {
+  "n": 80000,
+  "fid": 17.65203423040998,
+  "precision": 0.6755250096321106,
+  "recall": 0.9181833267211914,
+  "lenet_acc": 0.893475
+ },
+ "kept": {
+  "filter": "random",
+  "n": 60000,
+  "fid": 17.59892324766156,
+  "precision": 0.6749833226203918,
+  "recall": 0.9173166751861572,
+  "lenet_acc": 0.8930833333333333
+ }
+}

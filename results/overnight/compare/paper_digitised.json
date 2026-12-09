@@ -1,0 +1,106 @@
+{
+  "fig9b": {
+    "variance": [
+      6.254,
+      5.6671,
+      5.2269,
+      7.4806,
+      8.4138
+    ],
+    "random": [
+      4.0003,
+      10.7604,
+      17.9401,
+      20.1801,
+      22.7606
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 4 horizontal gridlines to tick labels [5, 10, 15, 20] (max gridline residual 3.44e-04); x vertices coincide with generation gridlines 1..5"
+  },
+  "fig9c": {
+    "variance": [
+      2.0982,
+      5.2994,
+      8.9724,
+      15.586,
+      21.5769
+    ],
+    "random": [
+      2.6045,
+      7.9449,
+      14.6963,
+      24.8966,
+      37.3524
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 3 horizontal gridlines to tick labels [10, 20, 30] (max gridline residual 0.00e+00); x vertices coincide with generation gridlines 1..5"
+  },
+  "fig9a": {
+    "variance": [
+      0.1152,
+      0.1669,
+      0.198,
+      0.5239,
+      0.6204,
+      0.72
+    ],
+    "random": [
+      0.1404,
+      0.3151,
+      0.361,
+      0.7551,
+      0.9806,
+      2.6255
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 6 horizontal gridlines to tick labels [0.0, 0.5, 1.0, 1.5, 2.0, 2.5] (max gridline residual 7.33e-05); x vertices coincide with generation gridlines 1..6"
+  },
+  "fig16_fid": {
+    "variance": [
+      2.0982,
+      5.2994,
+      8.9724,
+      15.586,
+      21.5748
+    ],
+    "random": [
+      2.6045,
+      7.9427,
+      14.6941,
+      24.8944,
+      37.3503
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 3 horizontal gridlines to tick labels [10, 20, 30] (max gridline residual 3.55e-15); x vertices coincide with generation gridlines 1..5"
+  },
+  "fig16_precision": {
+    "variance": [
+      0.8094,
+      0.7603,
+      0.7392,
+      0.7158,
+      0.7007
+    ],
+    "random": [
+      0.7998,
+      0.7395,
+      0.7101,
+      0.6804,
+      0.6522
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 7 horizontal gridlines to tick labels [0.65, 0.675, 0.7, 0.725, 0.75, 0.775, 0.8] (max gridline residual 4.12e-06); x vertices coincide with generation gridlines 1..5"
+  },
+  "fig16_recall": {
+    "variance": [
+      0.9319,
+      0.9245,
+      0.9096,
+      0.8994,
+      0.892
+    ],
+    "random": [
+      0.9392,
+      0.9329,
+      0.9212,
+      0.915,
+      0.9071
+    ],
+    "note": "vector polyline vertices; y calibrated by linear fit of 6 horizontal gridlines to tick labels [0.89, 0.9, 0.91, 0.92, 0.93, 0.94] (max gridline residual 1.24e-06); x vertices coincide with generation gridlines 1..5"
+  }
+}

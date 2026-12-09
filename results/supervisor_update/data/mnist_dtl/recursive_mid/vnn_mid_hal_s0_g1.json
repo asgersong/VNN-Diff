@@ -1,0 +1,52 @@
+{
+ "config": {
+  "seed": 1000,
+  "data": "runs/recursive_mid/vnn_mid_hal_s0_g0_kept.npz",
+  "epochs": 50,
+  "batch_size": 512,
+  "micro_batch": 128,
+  "lr": 0.0001,
+  "n_feat": 128,
+  "n_samples": 80000,
+  "sample_batch": 250,
+  "posthoc": [
+   200,
+   250,
+   10
+  ],
+  "posthoc_paper": [
+   100,
+   150,
+   10
+  ],
+  "K": 8,
+  "model": "vnn",
+  "prior_kl": 0.01,
+  "prior_std": 0.3,
+  "n_maps": 2000,
+  "noise": "mid",
+  "name": "vnn_mid_hal_s0_g1",
+  "filter": "hal",
+  "generations": 3,
+  "g0": "/home/ashp/VNN-Diff/research/mnist_study/runs/g0/vnn_mid_s0"
+ },
+ "loss_curve": [],
+ "resumed_from_pt": true,
+ "train_s": 0.0,
+ "sample_s": 36305.08217549324,
+ "metrics": {
+  "n": 80000,
+  "fid": 12.563216632512194,
+  "precision": 0.7105749845504761,
+  "recall": 0.9033166766166687,
+  "lenet_acc": 0.9175625
+ },
+ "kept": {
+  "filter": "hal",
+  "n": 60000,
+  "fid": 10.855298068079719,
+  "precision": 0.7397833466529846,
+  "recall": 0.8820333480834961,
+  "lenet_acc": 0.9338
+ }
+}

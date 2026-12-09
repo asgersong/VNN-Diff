@@ -1,0 +1,118 @@
+{
+ "config": {
+  "seed": 97,
+  "data": "/home/ashp/VNN-Diff/research/shapes_study/data/train.npz",
+  "epochs": 1,
+  "batch_size": 128,
+  "micro_batch": 4,
+  "lr": 0.0001,
+  "ema": 0.9995,
+  "n_samples": 100,
+  "sample_batch": 50,
+  "steps": 250,
+  "window": [
+   700,
+   850
+  ],
+  "posthoc": [
+   700,
+   850,
+   15
+  ],
+  "K": 8,
+  "model": "vnn",
+  "noise": "middle",
+  "learned_var": false,
+  "vlb_weight": 1.0,
+  "prior_kl": 0.01,
+  "prior_std": 0.05,
+  "save_every": 0,
+  "train_K": 8,
+  "var_weight": 1.0,
+  "var_floor": 1e-06,
+  "var_start": 0,
+  "var_ramp": 1,
+  "init": "/home/ashp/VNN-Diff/research/overnight/ktrain/runs/k8_fix_mid_s0_resumed.pt",
+  "var_params": "stds",
+  "traj_K": 0,
+  "name": "sd_check"
+ },
+ "loss_curve": [
+  {
+   "epoch": 1,
+   "loss": 0.004940314323494022,
+   "var_weight": 1.0,
+   "mse": 0.002609660797406832,
+   "nll": 1297.9074297189713,
+   "spread": 1.7064626923243487e-13,
+   "prior_kl": 0.23306535822084698,
+   "trunk_std": 0.05571138840625596,
+   "elapsed_s": 661.5108120441437
+  }
+ ],
+ "train_s": 661.9434816837311,
+ "peak_mem_gb": 7.647405568,
+ "labels": {
+  "hall": 0.02,
+  "hall_px": 0.02,
+  "hall_cv": 0.02,
+  "blank": 0.0,
+  "unknown": 0.01,
+  "paper_code_hall": 0.02
+ },
+ "n_hall": 2,
+ "scores": {
+  "hal": {
+   "auroc": 0.9183673469387755,
+   "mean_hall": 0.01946958526968956,
+   "mean_in": 0.011036659590899944,
+   "median_hall": 0.01946958526968956,
+   "median_in": 0.009742086753249168,
+   "keep95": {
+    "thr": 0.01963861659169197,
+    "removed": 50.0,
+    "kept": 94.89795918367348
+   },
+   "youden": {
+    "thr": 0.015898417681455612,
+    "removed": 100.0,
+    "kept": 84.6938775510204
+   }
+  },
+  "spread": {
+   "auroc": 0.7346938775510204,
+   "mean_hall": 6.388319206962478e-07,
+   "mean_in": 4.850903110309446e-07,
+   "median_hall": 6.388319206962478e-07,
+   "median_in": 4.836416565012769e-07,
+   "keep95": {
+    "thr": 6.899243771840702e-07,
+    "removed": 50.0,
+    "kept": 94.89795918367348
+   },
+   "youden": {
+    "thr": 7.905229040261474e-07,
+    "removed": 50.0,
+    "kept": 98.9795918367347
+   }
+  },
+  "hal_traj": {
+   "auroc": 0.8316326530612245,
+   "mean_hall": 0.013270767405629158,
+   "mean_in": 0.008369711227715015,
+   "median_hall": 0.013270767405629158,
+   "median_in": 0.0076948003843426704,
+   "keep95": {
+    "thr": 0.018558183684945107,
+    "removed": 0.0,
+    "kept": 94.89795918367348
+   },
+   "youden": {
+    "thr": 0.011478682979941368,
+    "removed": 100.0,
+    "kept": 75.51020408163265
+   }
+  }
+ },
+ "sample_s": 216.89291858673096
+}

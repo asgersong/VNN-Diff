@@ -1,0 +1,152 @@
+[fix_mid_s0] epoch 1/100 loss 0.9693 prior_kl 28.36 trunk_std 0.2497 (220s)
+[fix_mid_s0] epoch 2/100 loss 0.4722 prior_kl 28.59 trunk_std 0.2367 (440s)
+[fix_mid_s0] epoch 3/100 loss 0.3386 prior_kl 29.99 trunk_std 0.2418 (661s)
+[fix_mid_s0] epoch 4/100 loss 0.3292 prior_kl 31.29 trunk_std 0.248 (881s)
+[fix_mid_s0] epoch 5/100 loss 0.3416 prior_kl 33 trunk_std 0.2547 (1116s)
+[fix_mid_s0] epoch 6/100 loss 0.3716 prior_kl 36.2 trunk_std 0.2656 (1353s)
+[fix_mid_s0] epoch 7/100 loss 0.3992 prior_kl 39.16 trunk_std 0.2759 (1590s)
+[fix_mid_s0] epoch 8/100 loss 0.4215 prior_kl 41.53 trunk_std 0.2832 (1828s)
+[fix_mid_s0] epoch 9/100 loss 0.4401 prior_kl 43.44 trunk_std 0.2884 (2065s)
+[fix_mid_s0] epoch 10/100 loss 0.4537 prior_kl 44.84 trunk_std 0.2918 (2302s)
+[fix_mid_s0] epoch 11/100 loss 0.4659 prior_kl 46.09 trunk_std 0.2947 (2538s)
+[fix_mid_s0] epoch 12/100 loss 0.4745 prior_kl 47.02 trunk_std 0.2969 (2774s)
+[fix_mid_s0] epoch 13/100 loss 0.4812 prior_kl 47.7 trunk_std 0.2985 (3012s)
+[fix_mid_s0] epoch 14/100 loss 0.4893 prior_kl 48.42 trunk_std 0.3001 (3249s)
+[fix_mid_s0] epoch 15/100 loss 0.4943 prior_kl 49.07 trunk_std 0.3015 (3486s)
+[fix_mid_s0] epoch 16/100 loss 0.5001 prior_kl 49.62 trunk_std 0.3028 (3723s)
+[fix_mid_s0] epoch 17/100 loss 0.5070 prior_kl 50.14 trunk_std 0.304 (3957s)
+[fix_mid_s0] epoch 18/100 loss 0.5095 prior_kl 50.6 trunk_std 0.305 (4192s)
+[fix_mid_s0] epoch 19/100 loss 0.5131 prior_kl 50.99 trunk_std 0.3059 (4429s)
+[fix_mid_s0] epoch 20/100 loss 0.5166 prior_kl 51.37 trunk_std 0.3067 (4666s)
+[fix_mid_s0] epoch 21/100 loss 0.5197 prior_kl 51.69 trunk_std 0.3075 (4904s)
+[fix_mid_s0] epoch 22/100 loss 0.5230 prior_kl 52.01 trunk_std 0.3081 (5141s)
+[fix_mid_s0] epoch 23/100 loss 0.5267 prior_kl 52.36 trunk_std 0.3089 (5378s)
+[fix_mid_s0] epoch 24/100 loss 0.5288 prior_kl 52.63 trunk_std 0.3095 (5616s)
+[fix_mid_s0] epoch 25/100 loss 0.5314 prior_kl 52.89 trunk_std 0.31 (5853s)
+[fix_mid_s0] epoch 26/100 loss 0.5342 prior_kl 53.17 trunk_std 0.3106 (6091s)
+[fix_mid_s0] epoch 27/100 loss 0.5365 prior_kl 53.42 trunk_std 0.3111 (6328s)
+[fix_mid_s0] epoch 28/100 loss 0.5392 prior_kl 53.68 trunk_std 0.3117 (6565s)
+[fix_mid_s0] epoch 29/100 loss 0.5418 prior_kl 53.93 trunk_std 0.3122 (6802s)
+[fix_mid_s0] epoch 30/100 loss 0.5439 prior_kl 54.18 trunk_std 0.3127 (7038s)
+[fix_mid_s0] epoch 31/100 loss 0.5463 prior_kl 54.41 trunk_std 0.3131 (7275s)
+[fix_mid_s0] epoch 32/100 loss 0.5486 prior_kl 54.64 trunk_std 0.3135 (7511s)
+[fix_mid_s0] epoch 33/100 loss 0.5511 prior_kl 54.87 trunk_std 0.314 (7749s)
+[fix_mid_s0] epoch 34/100 loss 0.5538 prior_kl 55.14 trunk_std 0.3146 (7985s)
+[fix_mid_s0] epoch 35/100 loss 0.5569 prior_kl 55.47 trunk_std 0.3152 (8222s)
+[fix_mid_s0] epoch 36/100 loss 0.5597 prior_kl 55.74 trunk_std 0.3157 (8458s)
+[fix_mid_s0] epoch 37/100 loss 0.5624 prior_kl 56.01 trunk_std 0.3163 (8692s)
+[fix_mid_s0] epoch 38/100 loss 0.5668 prior_kl 56.31 trunk_std 0.3168 (8925s)
+[fix_mid_s0] epoch 39/100 loss 0.5684 prior_kl 56.61 trunk_std 0.3174 (9163s)
+[fix_mid_s0] epoch 40/100 loss 0.5710 prior_kl 56.86 trunk_std 0.3178 (9400s)
+[fix_mid_s0] epoch 41/100 loss 0.5796 prior_kl 57.35 trunk_std 0.3188 (9637s)
+[fix_mid_s0] epoch 42/100 loss 0.5805 prior_kl 57.77 trunk_std 0.3196 (9874s)
+[fix_mid_s0] epoch 43/100 loss 0.5827 prior_kl 58.02 trunk_std 0.32 (10111s)
+[fix_mid_s0] epoch 44/100 loss 0.5850 prior_kl 58.26 trunk_std 0.3204 (10343s)
+[fix_mid_s0] epoch 45/100 loss 0.5877 prior_kl 58.55 trunk_std 0.3209 (10577s)
+[fix_mid_s0] epoch 46/100 loss 0.5904 prior_kl 58.82 trunk_std 0.3214 (10814s)
+[fix_mid_s0] epoch 47/100 loss 0.5932 prior_kl 59.1 trunk_std 0.3219 (11051s)
+[fix_mid_s0] epoch 48/100 loss 0.5952 prior_kl 59.33 trunk_std 0.3223 (11288s)
+[fix_mid_s0] epoch 49/100 loss 0.5976 prior_kl 59.57 trunk_std 0.3227 (11524s)
+[fix_mid_s0] epoch 50/100 loss 0.6009 prior_kl 59.89 trunk_std 0.3232 (11761s)
+[fix_mid_s0] epoch 51/100 loss 0.6039 prior_kl 60.21 trunk_std 0.3237 (11999s)
+[fix_mid_s0] epoch 52/100 loss 0.6064 prior_kl 60.45 trunk_std 0.3242 (12236s)
+[fix_mid_s0] epoch 53/100 loss 0.6095 prior_kl 60.74 trunk_std 0.3247 (12473s)
+[fix_mid_s0] epoch 54/100 loss 0.6121 prior_kl 61.03 trunk_std 0.3252 (12710s)
+[fix_mid_s0] epoch 55/100 loss 0.6143 prior_kl 61.24 trunk_std 0.3255 (12947s)
+[fix_mid_s0] epoch 56/100 loss 0.6167 prior_kl 61.49 trunk_std 0.326 (13184s)
+[fix_mid_s0] epoch 57/100 loss 0.6191 prior_kl 61.74 trunk_std 0.3264 (13420s)
+[fix_mid_s0] epoch 58/100 loss 0.6219 prior_kl 62.03 trunk_std 0.3268 (13655s)
+[fix_mid_s0] epoch 59/100 loss 0.6241 prior_kl 62.24 trunk_std 0.3272 (13892s)
+[fix_mid_s0] epoch 60/100 loss 0.6271 prior_kl 62.5 trunk_std 0.3276 (14128s)
+[fix_mid_s0] epoch 61/100 loss 0.6289 prior_kl 62.72 trunk_std 0.328 (14364s)
+[fix_mid_s0] epoch 62/100 loss 0.6321 prior_kl 63.03 trunk_std 0.3285 (14600s)
+[fix_mid_s0] epoch 63/100 loss 0.6349 prior_kl 63.32 trunk_std 0.3289 (14837s)
+[fix_mid_s0] epoch 64/100 loss 0.6370 prior_kl 63.52 trunk_std 0.3292 (15071s)
+[fix_mid_s0] epoch 65/100 loss 0.6395 prior_kl 63.78 trunk_std 0.3296 (15308s)
+[fix_mid_s0] epoch 66/100 loss 0.6423 prior_kl 64.03 trunk_std 0.33 (15545s)
+[fix_mid_s0] epoch 67/100 loss 0.6447 prior_kl 64.31 trunk_std 0.3304 (15782s)
+[fix_mid_s0] epoch 68/100 loss 0.6475 prior_kl 64.57 trunk_std 0.3308 (16019s)
+[fix_mid_s0] epoch 69/100 loss 0.6504 prior_kl 64.87 trunk_std 0.3314 (16256s)
+[fix_mid_s0] epoch 70/100 loss 0.6539 prior_kl 65.22 trunk_std 0.332 (16492s)
+[fix_mid_s0] epoch 71/100 loss 0.6551 prior_kl 65.36 trunk_std 0.3322 (16727s)
+[fix_mid_s0] epoch 72/100 loss 0.6586 prior_kl 65.71 trunk_std 0.3328 (16963s)
+[fix_mid_s0] epoch 73/100 loss 0.6615 prior_kl 66.01 trunk_std 0.3332 (17199s)
+[fix_mid_s0] epoch 74/100 loss 0.6638 prior_kl 66.22 trunk_std 0.3335 (17436s)
+[fix_mid_s0] epoch 75/100 loss 0.6675 prior_kl 66.54 trunk_std 0.3339 (17673s)
+[fix_mid_s0] epoch 76/100 loss 0.6696 prior_kl 66.81 trunk_std 0.3343 (17910s)
+[fix_mid_s0] epoch 77/100 loss 0.6717 prior_kl 67.03 trunk_std 0.3347 (18148s)
+[fix_mid_s0] epoch 78/100 loss 0.6741 prior_kl 67.25 trunk_std 0.335 (18386s)
+[fix_mid_s0] epoch 79/100 loss 0.6770 prior_kl 67.55 trunk_std 0.3354 (18623s)
+[fix_mid_s0] epoch 80/100 loss 0.6793 prior_kl 67.78 trunk_std 0.3357 (18861s)
+[fix_mid_s0] epoch 81/100 loss 0.6816 prior_kl 68.03 trunk_std 0.3361 (19099s)
+[fix_mid_s0] epoch 82/100 loss 0.6841 prior_kl 68.26 trunk_std 0.3364 (19337s)
+[fix_mid_s0] epoch 83/100 loss 0.6869 prior_kl 68.55 trunk_std 0.3369 (19574s)
+[fix_mid_s0] epoch 84/100 loss 0.6901 prior_kl 68.86 trunk_std 0.3374 (19812s)
+[fix_mid_s0] epoch 85/100 loss 0.6923 prior_kl 69.08 trunk_std 0.3377 (20050s)
+[fix_mid_s0] epoch 86/100 loss 0.6947 prior_kl 69.33 trunk_std 0.3382 (20288s)
+[fix_mid_s0] epoch 87/100 loss 0.6976 prior_kl 69.62 trunk_std 0.3386 (20526s)
+[fix_mid_s0] epoch 88/100 loss 0.7007 prior_kl 69.92 trunk_std 0.3389 (20763s)
+[fix_mid_s0] epoch 89/100 loss 0.7031 prior_kl 70.18 trunk_std 0.3393 (21001s)
+[fix_mid_s0] epoch 90/100 loss 0.7057 prior_kl 70.43 trunk_std 0.3397 (21239s)
+[fix_mid_s0] epoch 91/100 loss 0.7079 prior_kl 70.66 trunk_std 0.3402 (21477s)
+[fix_mid_s0] epoch 92/100 loss 0.7104 prior_kl 70.92 trunk_std 0.3406 (21715s)
+[fix_mid_s0] epoch 93/100 loss 0.7123 prior_kl 71.1 trunk_std 0.3409 (21952s)
+[fix_mid_s0] epoch 94/100 loss 0.7147 prior_kl 71.3 trunk_std 0.3412 (22190s)
+[fix_mid_s0] epoch 95/100 loss 0.7162 prior_kl 71.49 trunk_std 0.3415 (22428s)
+[fix_mid_s0] epoch 96/100 loss 0.7185 prior_kl 71.72 trunk_std 0.3419 (22666s)
+[fix_mid_s0] epoch 97/100 loss 0.7212 prior_kl 71.99 trunk_std 0.3423 (22903s)
+[fix_mid_s0] epoch 98/100 loss 0.7233 prior_kl 72.18 trunk_std 0.3426 (23141s)
+[fix_mid_s0] epoch 99/100 loss 0.7252 prior_kl 72.36 trunk_std 0.3428 (23379s)
+[fix_mid_s0] epoch 100/100 loss 0.7265 prior_kl 72.51 trunk_std 0.3431 (23617s)
+Traceback (most recent call last):
+  File "/home/ashp/VNN-Diff/research/shapes_study/train.py", line 158, in <module>
+    run(json.loads(sys.argv[1]), sys.argv[2])
+  File "/home/ashp/VNN-Diff/research/shapes_study/train.py", line 139, in run
+    Xs, res = sample_and_score(model, diff, cfg, device, log)
+  File "/home/ashp/VNN-Diff/research/shapes_study/train.py", line 61, in sample_and_score
+    x, out = diff.sample(model, xT, cfg["steps"], tuple(cfg["window"]), K=cfg.get("traj_K", cfg["K"]))
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/diffusion.py", line 64, in sample
+    out = model(x, tt, y=y)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/vnn_unet.py", line 90, in forward
+    return self.net(x, t, y=y)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 765, in forward
+    h = module(h, emb)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 207, in forward
+    x = layer(x)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 425, in forward
+    return checkpoint(self._forward, (x,), self.parameters(), True)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 116, in checkpoint
+    return CheckpointFunction.apply(func, len(inputs), *args)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/autograd/function.py", line 596, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 128, in forward
+    output_tensors = ctx.run_function(*ctx.input_tensors)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 431, in _forward
+    h = self.attention(qkv)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ashp/VNN-Diff/research/shapes_study/unets.py", line 508, in forward
+    weight = th.einsum(
+  File "/home/ashp/miniconda3/envs/vnn-diff/lib/python3.10/site-packages/torch/functional.py", line 373, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.56 GiB. GPU 0 has a total capacity of 10.90 GiB of which 1.34 GiB is free. Process 773620 has 6.98 GiB memory in use. Including non-PyTorch memory, this process has 2.57 GiB memory in use. Of the allocated memory 2.19 GiB is allocated by PyTorch, and 212.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

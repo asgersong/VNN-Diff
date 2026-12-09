@@ -1,0 +1,26 @@
+{
+ "s0 one draw (raw_m0)": {
+  "n_shapes=2": 0.929,
+  "n_shapes=3": 0.911
+ },
+ "s0 mean of 4 draws": {
+  "n_shapes=2": 0.989,
+  "n_shapes=3": 0.989
+ },
+ "s1 one draw (raw_m0)": {
+  "n_shapes=2": 0.933,
+  "n_shapes=3": 0.85
+ },
+ "s1 mean of 4 draws": {
+  "n_shapes=2": 0.991,
+  "n_shapes=3": 0.979
+ },
+ "s2 one draw (raw_m0)": {
+  "n_shapes=2": 0.838,
+  "n_shapes=3": 0.854
+ },
+ "s2 mean of 4 draws": {
+  "n_shapes=2": 0.973,
+  "n_shapes=3": 0.984
+ }
+}

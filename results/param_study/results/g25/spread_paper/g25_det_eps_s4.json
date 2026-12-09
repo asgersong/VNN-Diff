@@ -1,0 +1,326 @@
+{
+ "config": {
+  "dataset": "gaussian25",
+  "n_samples": 100000,
+  "param": "eps",
+  "loss": "native",
+  "seed": 4,
+  "name": "g25_det_eps_s4",
+  "batch_size": 10000,
+  "evals": [
+   1000,
+   3000,
+   10000
+  ],
+  "save_at": [
+   3000
+  ],
+  "save_model": true
+ },
+ "n": 30000,
+ "K": 1,
+ "runs": {
+  "100": {
+   "n_hall": 45,
+   "hall_rate": 0.0015,
+   "metrics": {
+    "modes_covered": 25,
+    "in6": 0.9985,
+    "hall": 0.0014999999999999458,
+    "mean_dist": 0.020418481298302545,
+    "occ_min": 1004,
+    "occ_max": 1323,
+    "kld": 0.16972330483995252
+   },
+   "scores": {
+    "v_mean|t<8": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|t<=8": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|8-50": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|50-200": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|200-1000": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|all": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "aithal_x0|t<8": {
+     "auroc": 0.9843357629036147,
+     "mean_hall": 0.009734677150845528,
+     "mean_in": 0.0003208002308383584,
+     "median_hall": 0.007982363924384117,
+     "median_in": 4.130279558012262e-05,
+     "keep95": {
+      "thr": 0.0004754202382173389,
+      "removed": 95.55555555555556,
+      "kept": 94.99916541478885
+     },
+     "youden": {
+      "thr": 0.00028834960583481013,
+      "removed": 100.0,
+      "kept": 93.39008512769153
+     }
+    },
+    "aithal_x0|t<=8": {
+     "auroc": 0.9794454644930358,
+     "mean_hall": 0.010030899446247929,
+     "mean_in": 0.0004422256995836888,
+     "median_hall": 0.0072346764646192665,
+     "median_in": 3.753125980542328e-05,
+     "keep95": {
+      "thr": 0.0012190199348903134,
+      "removed": 91.11111111111111,
+      "kept": 94.99916541478885
+     },
+     "youden": {
+      "thr": 0.00047953129055163305,
+      "removed": 100.0,
+      "kept": 92.98948422633951
+     }
+    }
+   }
+  },
+  "101": {
+   "n_hall": 43,
+   "hall_rate": 0.0014333333333333333,
+   "metrics": {
+    "modes_covered": 25,
+    "in6": 0.9985666666666667,
+    "hall": 0.0014333333333332865,
+    "mean_dist": 0.020490840698326532,
+    "occ_min": 1026,
+    "occ_max": 1350,
+    "kld": 0.18001543342714893
+   },
+   "scores": {
+    "v_mean|t<8": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|t<=8": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|8-50": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|50-200": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|200-1000": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "v_mean|all": {
+     "auroc": 0.5,
+     "mean_hall": 0.0,
+     "mean_in": 0.0,
+     "median_hall": 0.0,
+     "median_in": 0.0,
+     "keep95": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     },
+     "youden": {
+      "thr": 0.0,
+      "removed": 0.0,
+      "kept": 100.0
+     }
+    },
+    "aithal_x0|t<8": {
+     "auroc": 0.9763203226950877,
+     "mean_hall": 0.006230513099581003,
+     "mean_in": 0.0003480543673504144,
+     "median_hall": 0.0033786077983677387,
+     "median_in": 4.114945841138251e-05,
+     "keep95": {
+      "thr": 0.000540511857252568,
+      "removed": 95.34883720930233,
+      "kept": 94.99949928230464
+     },
+     "youden": {
+      "thr": 0.00032338661651010625,
+      "removed": 100.0,
+      "kept": 93.63420903294723
+     }
+    },
+    "aithal_x0|t<=8": {
+     "auroc": 0.9677615434836444,
+     "mean_hall": 0.00672058629116267,
+     "mean_in": 0.0004927710624895472,
+     "median_hall": 0.005368971086061279,
+     "median_in": 3.744960812961914e-05,
+     "keep95": {
+      "thr": 0.0014180658557162525,
+      "removed": 76.74418604651163,
+      "kept": 94.99949928230464
+     },
+     "youden": {
+      "thr": 0.00027469683314256747,
+      "removed": 100.0,
+      "kept": 90.73004639983976
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "config": {
+  "seed": 0,
+  "data": "/home/ashp/VNN-Diff/research/mnist_study/data/train.npz",
+  "epochs": 50,
+  "batch_size": 512,
+  "micro_batch": 256,
+  "lr": 0.0001,
+  "n_feat": 128,
+  "n_samples": 80000,
+  "sample_batch": 1000,
+  "posthoc": [
+   200,
+   250,
+   10
+  ],
+  "posthoc_paper": [
+   100,
+   150,
+   10
+  ],
+  "K": 0,
+  "model": "unet",
+  "prior_kl": 0.0,
+  "prior_std": 0.3,
+  "n_maps": 2000,
+  "name": "det_s0"
+ },
+ "loss_curve": [],
+ "resumed_from_pt": true,
+ "train_s": 0.0,
+ "sample_s": 23727.000551700592,
+ "metrics": {
+  "n": 80000,
+  "fid": 5.730050697068691,
+  "precision": 0.7542374730110168,
+  "recall": 0.9342666864395142,
+  "lenet_acc": 0.9383
+ },
+ "kept": {
+  "filter": "hal",
+  "n": 60000,
+  "fid": 3.9340434947166614,
+  "precision": 0.7875500321388245,
+  "recall": 0.9159500002861023,
+  "lenet_acc": 0.9572333333333334
+ }
+}
