@@ -1,6 +1,6 @@
-"""Replicates on the 1080 Ti server (11 December) of the original VNN spread-filter recursion arm of ledger D2 (`mid_spread`),
+"""Replicates on the 1080 Ti server (11 December) of the original VNN spread-filter recursion arm (`mid_spread`),
 seeds 0, 1 and 2, which ran on the 1080 Ti server in November. Why: the valid rerun of seed 3 on the A40 server ended generation 5 at
-25.8% hallucinations where the original has 1.7% (ledger E3), and the arm with the reference last-step term ends at
+25.8% hallucinations where the original has 1.7%, and the arm with the reference last-step term ends at
 57, 10 and 48% (seeds 1 to 3). These runs repeat the arm on the server, seeds and generation-1 models of the
 originals.
   spread_s<seed>_rc   plain lowest-spread selection (rule "base"), 5,000 of 5,500 kept, 5 generations

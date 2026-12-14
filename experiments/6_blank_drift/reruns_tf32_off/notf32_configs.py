@@ -1,8 +1,8 @@
-"""Reruns with TF32 off (10 December) of recursion arms whose VNN spread score was invalid on the A40 GPUs
-(ledger H3). Same code and settings as followup/configs.py and selection/configs.py, new names, TF32 disabled by
+"""Reruns with TF32 off (10 December) of recursion arms whose VNN spread score was invalid on the A40 GPUs.
+Same code and settings as followup/configs.py and selection/configs.py, new names, TF32 disabled by
 launch.sh (NVIDIA_TF32_OVERRIDE=0).
-  spread_s3_nt        control rerun of the VNN spread arm, seed 3 (ledger E3): plain lowest-spread selection
-  reject_blank_s3_nt  empty images dropped first, then lowest spread, seed 3 (ledger E4)
+  spread_s3_nt        control rerun of the VNN spread arm, seed 3: plain lowest-spread selection
+  reject_blank_s3_nt  empty images dropped first, then lowest spread, seed 3
   reject_blank_s0_nt, reject_blank_s2_nt   the same rule on seeds 0 and 2 (added 10 December 11:00 UTC)
 All start from the generation-1 runs selection/g0/vnn_mid_s<seed>, whose samples were scored without TF32 (1080 Ti
 and 2080 Ti).

@@ -1,4 +1,4 @@
-"""Control that separates the two changes made by `vnn_disc` (ledger H2, deviations 1 and 4 of H1).
+"""Control that separates the two changes made by `vnn_disc` (deviations 1 and 4 of the Improved-DDPM audit in train_ctrl.py).
 
   vnn_c64_s<seed>   the bottleneck VNN (config of vnn_mid_s<seed> and vnn_disc_s<seed>) with our CONTINUOUS Gaussian
                     density at t = 0, as in shapes_study.diffusion.vb_term, and the schedule coefficients taken from

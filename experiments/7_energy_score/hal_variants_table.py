@@ -1,4 +1,4 @@
-"""Markdown table for ledger G4 from hal_variants_*.json. Usage: python hal_variants_table.py"""
+"""Markdown table from hal_variants_*.json. Usage: python hal_variants_table.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import glob
 import json

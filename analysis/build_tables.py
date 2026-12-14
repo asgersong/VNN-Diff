@@ -73,7 +73,7 @@ PAT = re.compile(r"(det_hal8|det_hal|det_random|det_spread|mid_spread|mid_hal|mi
 lab_files, npz_files = {}, {}
 for f in (glob.glob(f"{RES}/supervisor_update/data/shapes_scylla/*/*_g?.json") +
           glob.glob(f"{RES}/overnight/compare/shapes_recursive/det_hal8_s?_g?.json") +   # 8-draw Hal filter (A40, seed 0 2080 Ti)
-          glob.glob(f"{RES}/loss_audit/rec_disc/runs/disc_spread_s?_g?.json") +          # reference last-step term (H2, D2)
+          glob.glob(f"{RES}/loss_audit/rec_disc/runs/disc_spread_s?_g?.json") +          # reference last-step term
           glob.glob(f"{RES}/shapes_study/runs/recursive_mid/*_g?.json")):            # local copies last, so they win
     m = PAT.match(os.path.basename(f))
     if m:
@@ -93,7 +93,7 @@ for (arm, s, g) in list(lab_files):                    # generation-1 samples li
         for f in G0[arm.split("_")[0]]:
             if os.path.exists(f.format(s=s)):
                 npz_files[(arm, s, g)] = f.format(s=s)
-# Reruns of the arm "VNN, spread filtering" (ledger D2, E3): replicates on the 1080 Ti server on seeds 0 to 2 and the rerun with
+# Reruns of the arm "VNN, spread filtering": replicates on the 1080 Ti server on seeds 0 to 2 and the rerun with
 # TF32 off on the A40 server on seed 3. Each starts from the generation-1 model of the original arm on its seed.
 RERUN = {0: "overnight/blank_mitigation/rep_cerb/runs/spread_s0_rc/spread_s0_rc",
          1: "overnight/blank_mitigation/rep_cerb/runs/spread_s1_rc/spread_s1_rc",

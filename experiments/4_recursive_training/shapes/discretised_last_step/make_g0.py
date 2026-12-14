@@ -1,5 +1,5 @@
 """Generation-1 inputs for rec_disc.py: g0/vnn_disc_s<seed>.json and _samples.npz from loss_audit/runs.
-For a run that was scored on the A40 server (TF32 on, ledger H3) the `spread` array is replaced by the rescoring with TF32 off
+For a run that was scored on the A40 server (TF32 on) the `spread` array is replaced by the rescoring with TF32 off
 (tf32/full_s<seed>_vnn_disc_s<seed>_tf32_off.npz). The `spread_map` of such a run is left as stored and must not be
 used (the plain lowest-spread rule does not use it). Usage: python make_g0.py <seed> [<seed> ...]"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py

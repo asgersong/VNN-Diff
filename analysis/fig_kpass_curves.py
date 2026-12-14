@@ -1,5 +1,5 @@
 """Report figure kpass_training_curves: training curves of the bottleneck VNN on SIMPLE SHAPES trained on the mean of
-K passes (ledger C10), for K = 1, 2, 3 and 8. All runs use the K-pass code (experiments/8_kpass_training/shapes/train_k.py) on A40s
+K passes, for K = 1, 2, 3 and 8. All runs use the K-pass code (experiments/8_kpass_training/shapes/train_k.py) on A40s
 with TF32 off: kmean1_s0..1, kmean2_s0..4, kmean3_s0..4 (overnight/ktrain/kseries/runs) and kmean8_s0..4
 (overnight/ktrain/kmean/runs). Per epoch, means over the 40 training batches of the epoch, not smoothed across epochs.
 

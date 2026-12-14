@@ -1,6 +1,6 @@
 """Exact replicate of an existing SIMPLE SHAPES run with the current code: the config is read from the run's json,
 only the name changes (<name>_rep). Same seed, so on the same GPU model the initialisation, the data order and all
-noise draws start out the same. Tells how far two runs of one config drift apart (ledger H2).
+noise draws start out the same. Tells how far two runs of one config drift apart.
 
 Usage: python train_rep.py <path prefix of the original run, without .json> <out_dir>   (GPU via CUDA_VISIBLE_DEVICES)
 """

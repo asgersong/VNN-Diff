@@ -8,7 +8,7 @@ its Gaussian likelihood is logged and has no gradient). Everything else is the o
 post hoc Hal(x) and VNN spread over 8 passes.
 
 train_k.py is used unchanged. micro_batch 16 (8 accumulation steps per batch of 128) fits K = 8 on an A40.
-TF32 is switched off (ledger H3).
+TF32 is switched off.
 
 Usage: python run_kmean.py <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)
 """

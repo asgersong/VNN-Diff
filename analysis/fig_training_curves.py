@@ -11,7 +11,7 @@ Lines are means over seeds, bands are one sample sd. det solid, VNNs broken line
 fix_mid seed 0 has its curve only in a log file with four significant digits. That is enough for |s| (panel b) and
 too coarse for the error, which is a small difference of two numbers near 0.9, so panel (a) uses fix_mid seeds 1 to 4.
 
-Writes figs/shapes_training_curves.{pdf,png} and figs/shapes_training_curves.json (the numbers quoted in the results ledger).
+Writes figs/shapes_training_curves.{pdf,png} and figs/shapes_training_curves.json.
 Usage: python fig_training_curves.py
 """
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py

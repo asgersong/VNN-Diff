@@ -1,5 +1,5 @@
-"""Per-generation summary of the Shapes recursion with the reference last-step term (`disc_spread_s<seed>`, RESULTS
-D2 and H2). Reads runs/disc_spread_s<seed>_g<k>.json and _samples.npz (k = 0..4 are generations 1..5; generation 1
+"""Per-generation summary of the Shapes recursion with the reference last-step term (`disc_spread_s<seed>`).
+Reads runs/disc_spread_s<seed>_g<k>.json and _samples.npz (k = 0..4 are generations 1..5; generation 1
 is the vnn_disc run, samples in g0/). Writes rec_disc_summary.json and prints a table.
 Usage: python summarise_rd.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py

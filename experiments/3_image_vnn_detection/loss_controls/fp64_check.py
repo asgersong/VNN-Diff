@@ -1,4 +1,4 @@
-"""Is float32 enough for the VNN spread score? Follow-up to tf32_check.py (ledger H3).
+"""Is float32 enough for the VNN spread score? Follow-up to tf32_check.py.
 
 The spread of a one-pass bottleneck VNN is about 4e-6 in x0 space, some 30 float32 steps at magnitude 1. This script
 recomputes the post hoc scores of stored samples (vnndiff/shapes/posthoc.py) four times:

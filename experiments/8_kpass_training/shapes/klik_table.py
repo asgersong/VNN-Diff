@@ -1,4 +1,4 @@
-"""Table for the spread-likelihood runs with bottleneck noise klik8_s<seed> (ledger C6), next to the K-mean runs
+"""Table for the spread-likelihood runs with bottleneck noise klik8_s<seed>, next to the K-mean runs
 kmean8_s<seed> and the one-pass runs vnn_midap_s<seed> of the same seeds. All on A40s with TF32 off.
 Bootstrap intervals over the 5,500 samples of a run (rng seed 0, 2,000 resamples).
 Usage: python klik_table.py [seeds, default 0,1]      (writes klik_table.md and klik_table.json)"""

@@ -20,6 +20,6 @@ results/**/*.pdf
 *.log
 !results/overnight/fixcheck/fix_mid_s0.log
 
-# notes, the results ledger and the generated folder READMEs stay local, only the root README is published
+# notes and the generated folder READMEs stay local, only the root README is published
 *.md
 !/README.md

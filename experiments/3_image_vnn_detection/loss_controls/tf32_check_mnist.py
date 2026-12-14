@@ -1,4 +1,4 @@
-"""TF32 on/off check of the VNN spread on MNIST (companion of tf32_check.py, ledger H3).
+"""TF32 on/off check of the VNN spread on MNIST (companion of tf32_check.py).
 Recomputes the post hoc scores of mnist_study (ddpm.posthoc, README window, same seed as train.py) on the first n stored
 samples of a VNN run with TF32 on and off.
 Usage: python tf32_check_mnist.py <run prefix without extension> <n> <out json>"""

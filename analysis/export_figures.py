@@ -34,8 +34,8 @@ FIGS = [
      "panel (b) alone. Shows our hallucination label only: read with the blank and shape-count tables.", "current"),
     ("fig9b_shapes_hal8", f"{SU}/figs/paper_fig9b_vnn_hal8", ("pdf", "png"),
      "panel (b) with one more arm: det filtered with Hal(x) averaged over 8 noise draws (dotted green, plus markers, "
-     "5 seeds). This filter costs 120 network evaluations per sample, as the two spread filters do. Numbers in "
-     "ledger D2 and E8. Shows our hallucination label only, and this arm has 61% and 13% empty images on two seeds.",
+     "5 seeds). This filter costs 120 network evaluations per sample, as the two spread filters do. "
+     "Shows our hallucination label only, and this arm has 61% and 13% empty images on two seeds.",
      "new 10 December, optional replacement for fig9b_shapes"),
     ("fig9c_mnist", f"{SU}/figs/paper_fig9c_vnn", ("pdf", "png"), "panel (c) alone", "current"),
     ("shapes_training_curves", f"{RES}/report_handover/figs/shapes_training_curves", ("pdf", "png"),
@@ -44,7 +44,7 @@ FIGS = [
      "example, not smoothed across epochs. (b) Mean noise scale |s| of the noisy layers per epoch, grey lines at the "
      "prior scales 0.3 (mid, all-layer) and 0.05 (fix_mid). Mean over seeds, band +- 1 sample sd. det solid, VNNs "
      "broken lines. Seeds: det 5, all-layer VNN 3, mid 5, fix_mid 4 in (a) and 5 in (b) (seed 0 has only a rounded "
-     "log, too coarse for the error). Numbers in ledger C9 and shapes_training_curves.json.",
+     "log, too coarse for the error). Numbers in shapes_training_curves.json.",
      "appendix figure (Q7), current. Replaces image_vnn_loss_curves"),
     ("energy_spread_vs_error", f"{RES}/report_handover/figs/energy_spread_vs_error", ("pdf", "png"),
      "Energy-score training on SIMPLE SHAPES, 5.5 x 2.45 in: does the spread follow the error? At the saved checkpoints "
@@ -54,8 +54,8 @@ FIGS = [
      "with decoder noise. Mean of seeds 0 and 1, band from the lower to the higher seed. The log y axis is broken: the "
      "lower strip holds the variance of the one-pass VNN, seven to eight orders of magnitude below its error. Markers are "
      "shifted slightly sideways so that they do not hide each other. The run with the added MSE term is not drawn. "
-     "Numbers in ledger G and energy_spread_vs_error.json. The one-pass variance is measured on the 1080 Ti server. A version "
-     "exported before 10 December 09:25 UTC showed it near 1e-9, which was TF32 rounding on the A40 GPUs (ledger H3).",
+     "Numbers in energy_spread_vs_error.json. The one-pass variance is measured on the 1080 Ti server. A version "
+     "exported before 10 December 09:25 UTC showed it near 1e-9, which was TF32 rounding on the A40 GPUs.",
      "figure for Section 7.4 (Q8), current (replaced 10 December 09:25 UTC)"),
     ("kpass_training_curves", f"{RES}/report_handover/figs/kpass_training_curves", ("pdf", "png"),
      "SIMPLE SHAPES bottleneck VNN trained on the mean of K passes (Eq. eq:loss_k), K = 1, 2, 3, 8, 5.5 x 3.45 in. "
@@ -63,11 +63,11 @@ FIGS = [
      "term R, (e) mean noise scale with the prior scale 0.3, (f) variance of the noise prediction over the K passes. "
      "Mean over seeds (K = 1 two seeds, K = 2, 3, 8 five seeds, all with the K-pass code), band from the lowest to the "
      "highest seed. Panels (a) and (c) have a symmetric log axis, linear between -0.01 and 0.01, since L_vb and the total "
-     "loss go below zero. Numbers in the results ledger C10 (bullet 'Training curves for K = 1, 2, 3 and 8') and "
+     "loss go below zero. Numbers in "
      "kpass_training_curves.json.",
      "new 12 December, in the draft as fig:kpass_training (appendix)"),
     ("nodrop_dropout", f"{RES}/report_handover/figs/nodrop_dropout", ("pdf", "png"),
-     "SIMPLE SHAPES bottleneck VNN trained on the mean of K passes, K = 1, 3, 8, with the authors' dropout of 0.1 (blue circles, 7/5/5 runs, K = 1 includes the one-pass `vnn_midap`) and without dropout (orange triangles, 3 runs each), 5.5 x 2.1 in. One marker per run, bar = mean. Panels: (a) spread AUROC over 8 passes, (b) Hal(x) AUROC averaged over 8 noise draws (same cost), (c) Hal(x) AUROC with one draw, (d) hallucination rate. (a) to (c) share the y axis 0.79 to 1.0. Numbers in the results ledger C10 (bullet 'Without dropout' and its 8-draw sub-bullet) and nodrop_dropout.json.",
+     "SIMPLE SHAPES bottleneck VNN trained on the mean of K passes, K = 1, 3, 8, with the authors' dropout of 0.1 (blue circles, 7/5/5 runs, K = 1 includes the one-pass `vnn_midap`) and without dropout (orange triangles, 3 runs each), 5.5 x 2.1 in. One marker per run, bar = mean. Panels: (a) spread AUROC over 8 passes, (b) Hal(x) AUROC averaged over 8 noise draws (same cost), (c) Hal(x) AUROC with one draw, (d) hallucination rate. (a) to (c) share the y axis 0.79 to 1.0. Numbers in nodrop_dropout.json.",
      'new 14 December, in the draft as fig:nodrop (Section sec:kpass)'),
     ("noise_inert", f"{SU}/figs/noise_inert", ("png",),
      "How much the predicted x0 changes (rms) under each perturbation, 48 SIMPLE SHAPES images: a new VNN noise draw, VNN noise "
@@ -76,7 +76,7 @@ FIGS = [
     ("shapes_detect_gen1", f"{SU}/figs/shapes_detect_g0", ("pdf", "png"),
      "SIMPLE SHAPES generation 1. Left: hallucination rate per seed. Right: detection AUROC per seed in six columns, "
      "det Hal 1 draw, det Hal mean of 8 draws, det spread control, VNN Hal 1 draw, VNN Hal mean of 8 draws, VNN spread. "
-     "The Hal values are the fresh draws of the compute-matched tables in ledger C2 (not the stored single draws), "
+     "The Hal values are the fresh draws of the compute-matched tables (not the stored single draws), "
      "the spreads are the stored ones. Hollow markers = 15 network evaluations per image, filled = 120.",
      "current (right panel redrawn 9 December, Q9)"),
     ("shapes_spread_maps", f"{SU}/figs/shapes_maps", ("pdf", "png"),
@@ -114,7 +114,7 @@ FIGS = [
      "Gaussian25: hallucination rate against histogram KL and recall for every uncertainty-guided intervention.", DRAFT),
     ("blank_count_dist", f"{MECH}/fig1_count_dist", ("png",),
      "Shape-count distribution per generation for the SIMPLE SHAPES arms (blank-drift analysis).",
-     "draft, png only. Describes the original runs (ledger E2). The pattern that VNN models add "
+     "draft, png only. Describes the original runs. The pattern that VNN models add "
      "blanks when retrained did not hold in 15 one-step retraining runs (E6), and the det spread control drifts too (E7)"),
     ("blank_selection_vs_model", f"{MECH}/fig3_selection_vs_model_step", ("png",),
      "Change in the shape-count mix from the selection step against the retraining step.",

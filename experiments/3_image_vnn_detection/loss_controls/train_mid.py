@@ -1,9 +1,9 @@
-"""vnn_mid_s<seed> with the current code, for seeds beyond the five of ledger C2.
+"""vnn_mid_s<seed> with the current code, for more seeds than the original five.
 
 The config is train_ctrl's (identical to overnight/seeds5 and shapes_study/runs/mid apart from the name, checked
 against vnn_mid_s1 and vnn_mid_s3): bottleneck VNN, hybrid loss with our continuous last-step term and the float32
 coefficients of shapes_study.diffusion.vb_term. Used with train_c64.py on the same seed and GPU to see how much the
-spread AUROC differs between nominally equal runs (ledger H2).
+spread AUROC differs between nominally equal runs.
 
 Usage: python train_mid.py vnn_mid_s<seed> [out_dir]      (GPU via CUDA_VISIBLE_DEVICES)
 """

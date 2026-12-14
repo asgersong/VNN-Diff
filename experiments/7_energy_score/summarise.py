@@ -1,4 +1,4 @@
-"""Table rows for ledger G from the energy-score runs (runs/es_*.json) and post_eval*.json, next to the one-pass
+"""Table rows from the energy-score runs (runs/es_*.json) and post_eval*.json, next to the one-pass
 references of the same seeds (det, vnn_mid). Usage: python summarise.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import glob

@@ -1,10 +1,10 @@
 """Recursive training on Gaussian25 with VNNs trained on the mean of K = 8 passes (report Eq. eq:loss_k).
 
-Added on 12 December: the protocol of exp_recursive.py (ledger D1: T = 500, 100k training points,
+Added on 12 December: the protocol of exp_recursive.py (T = 500, 100k training points,
 102,500 samples per generation, keep 100,000, 10,000 epochs per generation, batch 10k, 5 generations, fresh model each
-generation) with the VNN of D1 (eps, hybrid loss, prior KL 0.01 with prior std 0.3), but every generation trained with
+generation) with the VNN of exp_recursive.py (eps, hybrid loss, prior KL 0.01 with prior std 0.3), but every generation trained with
 the K-pass loss of kpass_g25.py (train_K = 8). Sampling and scoring are unchanged (one pass per step, spread over
-16 passes in the window t <= 8), so the arms compare with D1's "vnn" arms of the same seed.
+16 passes in the window t <= 8), so the arms compare with the "vnn" arms of exp_recursive.py on the same seed.
 
 One seed (seed 0, for lack of time), two arms that share generation 0:
   vnnk8 spread   keep the 100,000 points with the lowest x0 spread

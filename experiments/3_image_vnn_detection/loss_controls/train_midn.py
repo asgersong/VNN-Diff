@@ -1,4 +1,4 @@
-"""vnn_midn_s<seed>: the bottleneck VNN of ledger C2 (config of vnn_mid_s<seed>) trained again on 11 December 2026.
+"""vnn_midn_s<seed>: the bottleneck VNN (config of vnn_mid_s<seed>) trained again on 11 December 2026.
 
 Why: an exact replicate of vnn_mid_s1 on the 1080 Ti server gave a spread AUROC of 0.841 against 0.905 for the original of
 13 November, and every nominally similar run since 10 December (vnn_disc, vnn_c64, the replicate) is below every

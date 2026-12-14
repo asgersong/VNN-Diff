@@ -1,16 +1,16 @@
 """Bottleneck VNN trained with K passes and a Gaussian likelihood on the spread (SIMPLE SHAPES, generation 1).
 
-The loss of ledger C6 on the bottleneck model, which had no valid full run (the runs of 29 November stopped with
+The spread-likelihood loss on the bottleneck model, which had no valid full run (the runs of 29 November stopped with
 out-of-memory, earlier ones predate the shared dropout mask). Each training step makes K = 8 noise predictions per
 noisy image: mu = their mean, v = their per-pixel variance.
   loss = ||eps - mu||^2 + vb term on mu + 0.01 * prior KL
   and, for the noise-scale parameters only, var_weight * 0.5 * [ r^2 / (v + 1e-6) + log(v + 1e-6) ], r = eps - mu fixed
 The likelihood weight is 0 for the first 9 epochs and ramps to 1 over epochs 10 to 19 (train_k defaults, as in the
-decoder-noise runs of C6). Everything else is the one-pass bottleneck model `vnn_mid`: prior std 0.3, AdamW 1e-4,
+earlier decoder-noise runs). Everything else is the one-pass bottleneck model `vnn_mid`: prior std 0.3, AdamW 1e-4,
 batch 128, 100 epochs, 5,500 samples with 250 steps and one pass per step, post hoc Hal(x) and VNN spread over 8
 passes. Sister runs: kmean8 (../kmean/, no spread term) and kpp8 (../perpass/, per-pass loss).
 
-train_k.py unchanged in this mode. micro_batch 16. TF32 is switched off (ledger H3).
+train_k.py unchanged in this mode. micro_batch 16. TF32 is switched off.
 
 Usage: python run_klik.py <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)
 The smoke run has 2 epochs with the likelihood at full weight in the second one.

@@ -1,5 +1,5 @@
 """Hal(x) averaged over D noise draws (D = 8 matches the cost of the 8-pass spread) for the K-pass and no-dropout runs on
-SIMPLE SHAPES (ledger C10). Same procedure as experiments/3_image_vnn_detection/score_hal8.py (the main generation-1 models): the released
+SIMPLE SHAPES. Same procedure as experiments/3_image_vnn_detection/score_hal8.py (the main generation-1 models): the released
 post hoc recipe (15 passes per image, posthoc.score) repeated D times with independent forward noise, per-image scores
 averaged. Scores the stored samples of each run with its final weights (<run>.pt, the weights that sampled and scored
 them). Eval mode, so dropout is off in every model. Added on 13 December for the no-dropout runs.

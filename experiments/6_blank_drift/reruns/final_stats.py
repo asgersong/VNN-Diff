@@ -1,6 +1,6 @@
-"""Generation-5 comparison of the reruns of the VNN spread recursion arm with the originals (ledger D2): the three
+"""Generation-5 comparison of the reruns of the VNN spread recursion arm with the originals: the three
 1080 Ti replicates (seeds 0 to 2, rep_cerb_summary.json) and the A40 rerun with TF32 off on seed 3
-(../notf32/runs/spread_s3_nt, E3), against the original arm and the other VNN arms in recursion_tables.json.
+(../notf32/runs/spread_s3_nt), against the original arm and the other VNN arms in recursion_tables.json.
 Writes rep_cerb_final_stats.json. Usage: python final_stats.py (after summarise_rc.py)"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import json, os

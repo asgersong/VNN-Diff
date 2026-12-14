@@ -1,13 +1,13 @@
 """Shapes recursion with the bottleneck VNN trained with the discretised last-step term of Improved DDPM (the
-`vnn_disc` control of train_ctrl.py), filtered on its own spread. It is the arm `mid_spread` of ledger D2 with the
-reference last-step term (ledger H2).
+`vnn_disc` control of train_ctrl.py), filtered on its own spread. It is the arm `mid_spread` with the
+reference last-step term.
 
 experiments/6_blank_drift/selection/rec_select.py is run unchanged, with train.vb_term replaced by
 train_ctrl.vb_term_disc, as train_ctrl.py does for the *_disc runs. Settings as the original arms (micro_batch 32,
 sample_batch 200, posthoc_batch 100), plain lowest-spread selection, 5,000 of 5,500 kept, 5 generations.
 
 Generation 1 is the control run loss_audit/runs/vnn_disc_s<seed>. Its samples are read from g0/ (written by
-make_g0.py): for the runs scored on the A40 server with TF32 on, the spread there is the rescoring with TF32 off (ledger H3).
+make_g0.py): for the runs scored on the A40 server with TF32 on, the spread there is the rescoring with TF32 off.
 TF32 is switched off here as well, so the script is safe on the A40s.
 
 Usage: python rec_disc.py <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)

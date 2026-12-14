@@ -1,4 +1,4 @@
-"""One table of every generation-1 bottleneck VNN run on SIMPLE SHAPES with the one-pass hybrid loss (ledger H2, C2).
+"""One table of every generation-1 bottleneck VNN run on SIMPLE SHAPES with the one-pass hybrid loss.
 For each run: server, date group, coefficient precision of the vb term, last-step term, hallucination rate, blank
 rate, one-draw Hal AUROC, spread AUROC with a bootstrap interval (2,000 resamples, rng seed 0), spread minus Hal,
 held-out error. Then group summaries and exact rank-sum tests. Runs that are not finished are skipped.

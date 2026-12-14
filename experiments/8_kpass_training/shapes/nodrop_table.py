@@ -1,4 +1,4 @@
-"""Table of the K-mean runs without dropout, knd<K>_s<seed> for K = 1, 3, 8 (ledger C10, bullet "Without dropout"),
+"""Table of the K-mean runs without dropout, knd<K>_s<seed> for K = 1, 3, 8,
 next to the runs with the authors' dropout of 0.1 from ../kseries/kseries_table.json (kmean1, kmean3, kmean8 and the
 one-pass runs with the ordinary script, vnn_midap). All on A40s with TF32 off. Bootstrap intervals over the 5,500
 samples of a run (rng seed 0, 2,000 resamples), as in kseries_table.py.

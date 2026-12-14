@@ -1,8 +1,8 @@
-"""Tables for ledger H2 (loss controls at generation 1) from the finished control runs and their references.
+"""Tables of the loss controls at generation 1 from the finished control runs and their references.
 Per seed: det (fixed variance), det_hyb, vnn_mid (continuous last step), vnn_disc. Bootstrap intervals over the 5,500
 samples of a run (rng seed 0, 2,000 resamples, as experiments/7_energy_score/boot.py). The VNN spread of a run scored on the A40 server is
-taken from the TF32-off rescoring (tf32/full_s<seed>_<name>_tf32_off.npz) and is omitted when that does not exist
-(ledger H3). Usage: python h2_table.py"""
+taken from the TF32-off rescoring (tf32/full_s<seed>_<name>_tf32_off.npz) and is omitted when that does not exist.
+Usage: python h2_table.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import glob
 import json
@@ -71,7 +71,7 @@ for seed in range(5):
                 if g:
                     sp, src = np.load(g[0])["spread"].astype(np.float64), "rescored with TF32 off"
                 elif on_dtl:
-                    srows.append(f"| {seed} | `{name}` | not yet rescored (stored score invalid, H3) | | | | | |")
+                    srows.append(f"| {seed} | `{name}` | not yet rescored (stored score invalid, TF32 on) | | | | | |")
                     continue
             sa = auroc(sp, y); slo, shi = boot([sp], y, auroc)
             dlo, dhi = boot([sp, h], y, lambda s_, h_, y_: auroc(s_, y_) - auroc(h_, y_))

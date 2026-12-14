@@ -1,11 +1,10 @@
 """K-mean error training of the bottleneck VNN for a series of K (SIMPLE SHAPES, generation 1): kmean<K>_s<seed>.
 
-The config is that of kmean/run_kmean.py (ledger C10, K = 8) with train_K = K and nothing else changed: loss on the
+The config is that of kmean/run_kmean.py (K = 8) with train_K = K and nothing else changed: loss on the
 mean of K passes, no term on the spread (var_weight = 0), hybrid loss, prior KL 0.01 with prior std 0.3, AdamW 1e-4,
 batch 128 in micro-batches of 16, 100 epochs, 5,500 samples with one pass per sampling step, post hoc scoring with
-8 passes. train_k.py is used unchanged, so attention runs without the gradient checkpoint (the attn_prior setting of
-ledger C8), as in every K-pass run. With K = 1 the logged variance across passes is not defined (nan) and the loss
-is the one-pass loss. TF32 is switched off (ledger H3).
+8 passes. train_k.py is used unchanged, so attention runs without the gradient checkpoint (the attn_prior setting), as in every K-pass run. With K = 1 the logged variance across passes is not defined (nan) and the loss
+is the one-pass loss. TF32 is switched off.
 
 Usage: python run_kseries.py <K> <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)
 """

@@ -9,8 +9,7 @@ Everything else is the one-pass bottleneck model `vnn_mid` (vnndiff/shapes/train
 with prior std 0.3, AdamW 1e-4, batch 128, 100 epochs, 5,500 samples with 250 steps and one pass per step, post hoc
 Hal(x) and VNN spread over 8 passes.
 
-train_k.py with per_pass = True. micro_batch 16 (8 accumulation steps per batch of 128). TF32 is switched off
-(ledger H3).
+train_k.py with per_pass = True. micro_batch 16 (8 accumulation steps per batch of 128). TF32 is switched off.
 
 Usage: python run_perpass.py <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)
 """

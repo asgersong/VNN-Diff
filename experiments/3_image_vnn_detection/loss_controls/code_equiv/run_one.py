@@ -1,4 +1,4 @@
-"""One short CPU run of the `mid` config with a given copy of the shapes_study code (ledger H2, code equivalence).
+"""One short CPU run of the `mid` config with a given copy of the shapes_study code (code equivalence).
 Usage: python run_one.py <lib dir> <out dir>
 The config is that of vnn_mid_s1 (13 November) with a 256-image training file, 1 epoch, 4 samples, 8 sampling steps,
 3 post-hoc time steps and K = 2, so that it finishes on the CPU. CPU runs are deterministic, so two code copies that

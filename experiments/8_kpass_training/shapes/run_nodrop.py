@@ -2,13 +2,13 @@
 knd<K>_s<seed>. Requested by the supervisor on 12 December ("try removing dropout completely and checking the results
 for K = 1, 3, 8").
 
-The config is that of kseries/run_kseries.py (ledger C10, kmean<K>_s<seed>) with one change: every dropout layer of
+The config is that of kseries/run_kseries.py (kmean<K>_s<seed>) with one change: every dropout layer of
 the UNet (rate 0.1 in the authors' config, one per residual block) is replaced by the identity before training. So
 there is no dropout mask to share between the K copies and train_k.set_k has nothing to act on. Everything else is
 unchanged: loss on the mean of K passes, no term on the spread (var_weight = 0), hybrid loss, prior KL 0.01 with prior
 std 0.3, AdamW 1e-4, batch 128 in micro-batches of 16, 100 epochs, 5,500 samples with one pass per sampling step,
-post hoc scoring with 8 passes, attention without the gradient checkpoint (the attn_prior setting of ledger C8).
-train_k.py is used unchanged (its share_dropout is replaced here at run time). TF32 is switched off (ledger H3).
+post hoc scoring with 8 passes, attention without the gradient checkpoint (the attn_prior setting).
+train_k.py is used unchanged (its share_dropout is replaced here at run time). TF32 is switched off.
 Sampling and scoring run in eval mode, where dropout is off in every model, so the change acts in training only.
 
 Usage: python run_nodrop.py <K> <seed>[_smoke] <out_dir>      (GPU via CUDA_VISIBLE_DEVICES)

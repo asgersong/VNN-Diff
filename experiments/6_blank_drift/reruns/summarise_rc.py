@@ -1,4 +1,4 @@
-"""Per-generation summary of the replicates of the original VNN spread recursion arm on the 1080 Ti server (ledger D2, E3):
+"""Per-generation summary of the replicates of the original VNN spread recursion arm on the 1080 Ti server:
 spread_s<seed>_rc against the original mid_spread_s<seed>. Reads runs/<arm>/<arm>_g<k>.json and _samples.npz
 (k = 1..4 are generations 2..5) and the originals from recursion_tables.json. Writes rep_cerb_summary.json.
 Usage: python summarise_rc.py"""

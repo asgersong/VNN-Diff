@@ -1,4 +1,4 @@
-"""Tables for the K-mean-error-only runs (kmean8_s<seed>, ledger C10) next to the one-pass bottleneck runs.
+"""Tables for the K-mean-error-only runs (kmean8_s<seed>) next to the one-pass bottleneck runs.
 
 Families: vnn_mid (November, 1080 Ti), vnn_midn (11 December, A40, TF32 off), vnn_mid_ap (3 December,
 1080 Ti, one pass with attn_prior on, seed 0 only), vnn_midap (11 December, A40, TF32 off, one pass with attn_prior on, the

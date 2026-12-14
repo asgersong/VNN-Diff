@@ -1,11 +1,11 @@
-"""K-pass training of the Gaussian25 VNN, the form used on SIMPLE SHAPES (report Eq. eq:loss_k, ledger C10).
+"""K-pass training of the Gaussian25 VNN, the form used on SIMPLE SHAPES (report Eq. eq:loss_k).
 
-Added on 12 December after the Shapes K series. Recipe of ledger B2 (exp_g25_prior.py, setting
+Added on 12 December after the Shapes K series. Recipe of exp_g25_prior.py (setting
 "_kl0.01_sp0.3"): epsilon prediction, learned variance head (hybrid loss, vlb_weight 1), prior KL 0.01 with prior std
 0.3 on the trunk activations, 100k points, batch 10k, Adam 1e-3, 10,000 epochs, noise in every trunk layer.
 One change: in training each noisy example is passed through the network K times with independent trunk noise, and
 the loss (eps error and L_vb) is computed on the MEAN of the K outputs (both heads). The prior term is taken over the
-activations of all K passes. There is no term on the spread. K = 1 is the B2 recipe (same random-number use as
+activations of all K passes. There is no term on the spread. K = 1 is the one-pass recipe (same random-number use as
 vnn_model.run_vnn, which checks the wrapper). Sampling, the evaluations and the spread scoring (spread_halluc.py,
 16 passes) use one pass per step and do not depend on K.
 

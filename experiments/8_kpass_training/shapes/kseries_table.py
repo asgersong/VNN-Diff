@@ -1,4 +1,4 @@
-"""Table over the number of training passes K for the K-mean loss on the bottleneck VNN (ledger C10).
+"""Table over the number of training passes K for the K-mean loss on the bottleneck VNN.
 
 Rows: kmean<K>_s<seed> for K = 1, 2, 3 (kseries/runs), kmean8_s<seed> (kmean/runs) and, as the one-pass reference
 trained with the ordinary script and the attention prior on, vnn_midap_s<seed> (loss_audit/runs). All on A40s

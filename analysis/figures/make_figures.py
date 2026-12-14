@@ -109,7 +109,7 @@ ap = [f"{S5}/vnn_mid_ap_s0.json"]
 J = lambda fs: [json.load(open(f)) for f in fs if os.path.exists(f)]  # noqa: E731
 D, JD, V, AP = J(det), J(jdet), J(vnn), J(ap)
 # Hal(x) from fresh noise draws on the same models and samples (overnight/hal8): one draw and the mean of 8 draws,
-# the rows of the compute-matched tables in ledger C2. The spread scores are the stored ones.
+# the rows of the compute-matched tables. The spread scores are the stored ones.
 H8 = lambda fam, key: [json.load(open(f"{RES}/overnight/hal8/out/{fam}_s{s}_hal8.json"))["mean_of_draws"][key]["auroc"]  # noqa: E731
                        for s in range(5)]
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=[1, 2.3]))

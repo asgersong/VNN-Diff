@@ -1,5 +1,5 @@
 """Figure: bottleneck VNN on SIMPLE SHAPES trained on the mean of K passes, with the authors' dropout of 0.1 and without
-dropout (ledger C10, bullet "Without dropout"). One dot per run, short bar = mean over the runs.
+dropout. One dot per run, short bar = mean over the runs.
 Panels: (a) spread AUROC (8 passes), (b) Hal AUROC averaged over 8 noise draws (same cost, overnight/ktrain/hal8k),
 (c) Hal AUROC with one noise draw per step, (d) hallucination rate. The three AUROC panels share one y axis.
 Data: overnight/ktrain/nodrop/nodrop_table.json (no dropout, knd<K>_s<seed>) and overnight/ktrain/kseries/kseries_table.json

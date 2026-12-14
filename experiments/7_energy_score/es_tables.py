@@ -1,5 +1,5 @@
-"""Markdown tables for ledger G from runs/es_*.json, post_eval*.json, boot.json and the one-pass references.
-Usage: python ledger_tables.py"""
+"""Markdown tables from runs/es_*.json, post_eval*.json, boot.json and the one-pass references.
+Usage: python es_tables.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import glob
 import json
@@ -20,7 +20,7 @@ PATH = {**{n: f"{HERE}/runs/{n}.json" for n in ORDER if n.startswith("es_")},
         **{f"det_s{s}": f"{RES}/shapes_study/runs/p3/det_s{s}.json" for s in (0, 1)},
         "dec_mid_s0": f"{RES}/overnight/seeds5/runs/dec_mid_s0.json"}
 WHAT = {"es_mid": "energy score, bottleneck noise", "es_dec": "energy score, decoder noise", "es_dec_mse": "energy score + MSE, decoder noise",
-        "vnn_mid": "one-pass, bottleneck noise (`mid`, C2)", "dec_mid": "one-pass, decoder noise (C7)", "det": "det (C2)"}
+        "vnn_mid": "one-pass, bottleneck noise (`mid`)", "dec_mid": "one-pass, decoder noise", "det": "det"}
 print("| run | training | hall % | blank % | authors' ratio % | hallucinated samples | held-out eps error, mean of 10 passes | one pass | noise off |")
 print("|---|---|---|---|---|---|---|---|---|")
 agg = {}

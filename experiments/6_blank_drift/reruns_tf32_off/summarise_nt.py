@@ -1,4 +1,4 @@
-"""Per-generation summary of the TF32-off recursion reruns (ledger E3, E4). Reads runs/<arm>/<arm>_g<k>.json and
+"""Per-generation summary of the TF32-off recursion reruns. Reads runs/<arm>/<arm>_g<k>.json and
 _samples.npz (k = 1..4 are generations 2..5 of the tables). Writes notf32_summary.json and prints a table.
 Usage: python summarise_nt.py"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py

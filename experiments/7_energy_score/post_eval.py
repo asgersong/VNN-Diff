@@ -1,13 +1,13 @@
-"""Evaluation of finished SIMPLE SHAPES VNN runs for ledger G (energy-score training) and figure energy_spread_vs_error.
+"""Evaluation of finished SIMPLE SHAPES VNN runs (energy-score training) and figure energy_spread_vs_error.
 
 For every run given as <run_dir>:<name>:
   heldout    seeds5/eval_loss.py on the final weights: eps error of the mean of 10 passes, mean one-pass error, variance
-             across passes, error with the noise off, on 1000 validation images x 8 (t, eps) points (as ledger C2).
+             across passes, error with the noise off, on 1000 validation images x 8 (t, eps) points.
   by_epoch   ktrain.eval_spread on the saved checkpoints (epochs 25, 50, 75 and the final weights = epoch 100):
              variance across K = 8 passes and squared error of their mean, in eps space, on 256 validation images at
              t = 10, 200, 500, 800, 950.
 Usage: python post_eval.py <out json> <run_dir>:<name> [...]      (GPU via CUDA_VISIBLE_DEVICES; resumes per run)
-Run it on a GPU without TF32 or with NVIDIA_TF32_OVERRIDE=0: TF32 puts a floor of about 1e-9 on the variance (ledger H3).
+Run it on a GPU without TF32 or with NVIDIA_TF32_OVERRIDE=0: TF32 puts a floor of about 1e-9 on the variance.
 """
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 layout.use("vnndiff/shapes", "experiments/8_kpass_training/shapes", "experiments/3_image_vnn_detection")

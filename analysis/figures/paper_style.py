@@ -125,7 +125,7 @@ for p, tag in zip(panels, "abc"):
     f1.savefig(f"{OUT}/paper_fig9{tag}_vnn.png", dpi=160)
     f1.savefig(f"{OUT}/paper_fig9{tag}_vnn.pdf")
 # Variant of panel (b) with the cost-matched Hal(x) filter: det filtered with Hal(x) averaged over 8 noise draws, which
-# costs as many network evaluations as the spread filters (ledger D2 and E8). Written as a separate file.
+# costs as many network evaluations as the spread filters. Written as a separate file.
 B8 = {}
 for f in glob.glob(f"{RES}/overnight/compare/shapes_recursive/det_hal8_s?_g?.json"):
     m = re.match(r"det_hal8_s(\d)_g(\d)\.json$", os.path.basename(f))

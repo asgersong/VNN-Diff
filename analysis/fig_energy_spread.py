@@ -8,7 +8,7 @@ Lines are means over the two seeds of a group, bands run from the lower to the h
 The y axis is logarithmic and broken: the upper part holds every error and the variances of the energy-score runs, the
 lower strip holds the variance of the one-pass VNN, which lies seven to eight orders of magnitude below its error.
 The one-pass values must come from a GPU without TF32 (post_eval_zz_mid_notf32.json, 1080 Ti): on the A40s TF32
-rounding puts a floor of about 1e-9 on this variance (ledger H3). The file sorts last, so it overrides older values.
+rounding puts a floor of about 1e-9 on this variance. The file sorts last, so it overrides older values.
 
 Writes figs/energy_spread_vs_error.{pdf,png} and figs/energy_spread_vs_error.json (the plotted values).
 Usage: python fig_energy_spread.py
