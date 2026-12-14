@@ -1,4 +1,4 @@
-"""Loss controls for the Improved-DDPM audit (RESULTS.md H1), SIMPLE SHAPES generation 1.
+"""Loss controls for the Improved-DDPM audit (ledger H1), SIMPLE SHAPES generation 1.
 
   det_hyb_s<seed>    the deterministic U-Net of shapes_study/runs/p3 (and overnight/seeds5) trained with the hybrid
                      loss: learned sampler variance, vb term with weight 1.0. Only learned_var differs from det_s<seed>.

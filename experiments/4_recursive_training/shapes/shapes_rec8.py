@@ -1,7 +1,7 @@
 """SIMPLE SHAPES recursive training, det model, filter = post-hoc Hal averaged over D noise draws.
 Imports shapes_study (train.py, posthoc.py, labels via train.run) without editing it.
 
-Protocol as vnndiff/shapes/recursive.py: generation 0 is runs/p3/det_s<seed> (shared with the Scylla det arms;
+Protocol as vnndiff/shapes/recursive.py: generation 0 is runs/p3/det_s<seed> (shared with the 2080 Ti det arms;
 seeds 3 and 4 come from overnight/seeds5/runs),
 generation g+1 trains on the 5000 of the 5500 samples of generation g with the lowest score, train seed
 seed + 1000 g. The only change is the score: the mean of D = 8 independent post-hoc Hal draws

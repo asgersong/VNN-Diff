@@ -1,4 +1,4 @@
-"""MNIST recursion to the paper's 5 generations (g0-g4), plus the det spread control. Written for dtl-server-1 (6 A40s,
+"""MNIST recursion to the paper's 5 generations (g0-g4), plus the det spread control. Written for the A40 server (6 A40s,
 two jobs per GPU). Every arm keeps the config it ran with to g2 (run_recursive.py / run_recursive_mid.py) except
 generations=5 and sample_batch 1000. recursive.py resumes per generation, so finished generations are only re-read.
   runs/recursive:     det random / hal, seed 0

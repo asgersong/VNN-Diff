@@ -42,7 +42,7 @@ _lenet, _train_feat = {}, {}
 def lenet(device):
     if device not in _lenet:
         m = LeNet5().to(device)
-        m.load_state_dict(torch.load(os.path.join(HERE, "assets", "mnist_lenet5.pth"), map_location=device))
+        m.load_state_dict(torch.load(os.path.join(layout.ROOT, "vnndiff", "mnist", "assets", "mnist_lenet5.pth"), map_location=device))
         _lenet[device] = m.eval()
     return _lenet[device]
 

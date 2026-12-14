@@ -26,7 +26,7 @@ import sys
 import numpy as np
 import torch
 
-SH = layout.RESULTS + "/shapes_study"
+SH = os.path.abspath(os.path.join(layout.workdir("overnight/seeds5"), "..", "..", "shapes_study"))
 import train  # noqa: E402
 from diffusion import GaussianDiffusion  # noqa: E402
 

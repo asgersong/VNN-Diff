@@ -83,7 +83,7 @@ C = {}
 names_m = {"det_random": "det_random", "det_hal": "det_hal", "vnn_mid_random": "vnn_random", "vnn_mid_hal": "vnn_hal",
            "vnn_mid_spread": "vnn_spread", "det_spread": "det_spread"}
 for f in (glob.glob(f"{RES}/mnist_study/runs/recursive*/*_g?.json") +
-          glob.glob(f"{HERE}/data/mnist_dtl/recursive*/*_g?.json")):  # dtl copies (generations 4-5) last, so they win
+          glob.glob(f"{HERE}/data/mnist_dtl/recursive*/*_g?.json")):  # A40 copies (generations 4-5) last, so they win
     m = re.match(r"(det_random|det_hal|det_spread|vnn_mid_random|vnn_mid_hal|vnn_mid_spread)_s(\d)_g(\d)\.json$",
                  os.path.basename(f))
     if m:
@@ -124,5 +124,21 @@ for p, tag in zip(panels, "abc"):
     f1.tight_layout()
     f1.savefig(f"{OUT}/paper_fig9{tag}_vnn.png", dpi=160)
     f1.savefig(f"{OUT}/paper_fig9{tag}_vnn.pdf")
+# Variant of panel (b) with the cost-matched Hal(x) filter: det filtered with Hal(x) averaged over 8 noise draws, which
+# costs as many network evaluations as the spread filters (ledger D2 and E8). Written as a separate file.
+B8 = {}
+for f in glob.glob(f"{RES}/overnight/compare/shapes_recursive/det_hal8_s?_g?.json"):
+    m = re.match(r"det_hal8_s(\d)_g(\d)\.json$", os.path.basename(f))
+    B8.setdefault("det_hal8", {}).setdefault(int(m.group(1)), {})[int(m.group(2))] = 100 * json.load(open(f))["labels"]["hall"]
+if B8:
+    STYLE["det_hal8"] = ("Traj. Variance Filtering (det), mean of 8 draws", GR, ":", "P", True)
+    Bv = {**B, **as_lists(B8)}
+    f1, a1 = plt.subplots(figsize=(6, 4.4))
+    draw(a1, Bv, "% Hallucinated Samples", "fig9b", 5, "(b) SIMPLE SHAPES")
+    a1.legend(fontsize=7, frameon=False, loc="upper left")
+    f1.tight_layout()
+    f1.savefig(f"{OUT}/paper_fig9b_vnn_hal8.png", dpi=160)
+    f1.savefig(f"{OUT}/paper_fig9b_vnn_hal8.pdf")
+    print("b with hal8", {k: sorted(len(v) for v in S.values()) for k, S in Bv.items()})
 for (D, *_), tag in zip(panels, "abc"):
     print(tag, {k: sorted(len(v) for v in S.values()) for k, S in D.items()})

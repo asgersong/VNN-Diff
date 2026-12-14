@@ -1,4 +1,4 @@
-"""MNIST counterpart of experiments/5_noise_reach/noise_inert.py (RESULTS F1).
+"""MNIST counterpart of experiments/5_noise_reach/noise_inert.py (ledger F1).
 
 CPU only, single denoising passes. Generated MNIST images of a generation-1 bottleneck VNN (vnn_mid_s<seed>) are
 forward-noised to the post-hoc filter window t = 200, 205, ..., 245 (of T = 500, the window every MNIST arm uses) and

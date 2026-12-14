@@ -4,7 +4,7 @@
   3 shapes_detect_g0.png   SIMPLE SHAPES generation 0, hallucination rate and detection AUROC per score and seed
   4 mnist_recursive.png    MNIST recursion, LeNet FID of the generated set per generation (g0-g2 so far)
   5 shapes_maps.png        per-pixel spread maps, VNN spread against the det spread control
-Shapes arms that ran on Scylla are read from data/shapes_scylla (rsync copies of the json files only).
+Shapes arms that ran on the 2080 Ti server are read from data/shapes_scylla (rsync copies of the json files only).
 """
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import glob
@@ -108,7 +108,11 @@ vnn = [f"{RES}/shapes_study/runs/mid/vnn_mid_s{s}.json" for s in (0, 1, 2)] + [f
 ap = [f"{S5}/vnn_mid_ap_s0.json"]
 J = lambda fs: [json.load(open(f)) for f in fs if os.path.exists(f)]  # noqa: E731
 D, JD, V, AP = J(det), J(jdet), J(vnn), J(ap)
-fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=[1, 1.6]))
+# Hal(x) from fresh noise draws on the same models and samples (overnight/hal8): one draw and the mean of 8 draws,
+# the rows of the compute-matched tables in ledger C2. The spread scores are the stored ones.
+H8 = lambda fam, key: [json.load(open(f"{RES}/overnight/hal8/out/{fam}_s{s}_hal8.json"))["mean_of_draws"][key]["auroc"]  # noqa: E731
+                       for s in range(5)]
+fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw=dict(width_ratios=[1, 2.3]))
 ax = axs[0]
 for k, (lab, rs, col) in enumerate([("det", D, BLUE), ("VNN", V, ORANGE), ("VNN, attention\nprior fixed", AP, YELLOW)]):
     v = [100 * r["labels"]["hall"] for r in rs]
@@ -119,16 +123,26 @@ ax.annotate("paper, about 5%", (2.4, 5), xytext=(0, 3), textcoords="offset point
 ax.set_xticks(range(3), ["det", "VNN", "VNN, attention\nprior fixed"])
 ax.set(ylabel="% hallucinated (generation 1)", title="Hallucination rate per seed", xlim=(-0.5, 2.5))
 ax = axs[1]
-cols = [("det Hal(x)", [r["scores"]["hal"]["auroc"] for r in D], BLUE),
-        ("det spread\n(control)", [r["scores"]["spread"]["auroc"] for r in JD], AQUA),
-        ("VNN Hal(x)", [r["scores"]["hal"]["auroc"] for r in V], YELLOW),
-        ("VNN spread", [r["scores"]["spread"]["auroc"] for r in V], ORANGE)]
-for k, (lab, v, col) in enumerate(cols):
-    ax.scatter([k] * len(v), v, color=col, s=40, edgecolor="white", lw=1, zorder=3)
+# label, AUROC per seed, colour, filled marker (hollow = one noise draw, 15 network evaluations per image;
+# filled = 120 evaluations per image)
+cols = [("det Hal(x)\n1 draw", H8("det", "1"), BLUE, False),
+        ("det Hal(x)\nmean of 8", H8("det", "8"), BLUE, True),
+        ("det spread\n(control)", [r["scores"]["spread"]["auroc"] for r in JD], AQUA, True),
+        ("VNN Hal(x)\n1 draw", H8("vnn_mid", "1"), YELLOW, False),
+        ("VNN Hal(x)\nmean of 8", H8("vnn_mid", "8"), YELLOW, True),
+        ("VNN spread", [r["scores"]["spread"]["auroc"] for r in V], ORANGE, True)]
+for k, (lab, v, col, filled) in enumerate(cols):
+    ax.scatter([k] * len(v), v, facecolor=col if filled else "white", s=40, edgecolor="white" if filled else col,
+               lw=1 if filled else 1.6, zorder=3)
     ax.hlines(np.mean(v), k - 0.25, k + 0.25, color="#333333", lw=1.5)
     ax.annotate(f"{np.mean(v):.3f}", (k + 0.27, np.mean(v)), fontsize=7, va="center")
-ax.set_xticks(range(len(cols)), [c[0] for c in cols])
-ax.set(ylabel="AUROC, hallucinated against in-support", title="Detection at generation 1 (5 seeds, bar = mean)")
+ax.axvline(2.5, color="#b0b0b0", lw=0.8)
+ax.set_xticks(range(len(cols)), [c[0] for c in cols], fontsize=8)
+ax.set(ylabel="AUROC, hallucinated against in-support", xlim=(-0.5, 5.7),
+       title="Detection at generation 1 (5 seeds, bar = mean)")
+ax.set_ylim(0.893, 1.001)
+ax.text(0.01, 0.02, "hollow: 15 network evaluations per image, filled: 120", transform=ax.transAxes, ha="left",
+        va="bottom", fontsize=7, color="#555555")
 fig.tight_layout()
 fig.savefig(f"{OUT}/shapes_detect_g0.png", dpi=160)
 fig.savefig(f"{OUT}/shapes_detect_g0.pdf")

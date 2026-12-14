@@ -11,8 +11,7 @@ the folders it needs with use(). Nothing else changes sys.path.
     layout.use("vnndiff/shapes")             # then: import train, from diffusion import GaussianDiffusion
     HERE = layout.workdir("shapes_study")    # <RESULTS>/shapes_study, created if missing
 
-The names under results/ are the working directories the runs were made in. results/README.md maps them to the
-experiment folders.
+The names under results/ are the working directories the runs were made in.
 """
 import os
 import sys

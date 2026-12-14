@@ -8,6 +8,7 @@ wandb/
 # checkpoints, samples and training data are not kept in the repository
 *.pt
 *.pth
+!vnndiff/mnist/assets/mnist_lenet5.pth
 *.npz
 *.npy
 
@@ -18,3 +19,7 @@ results/**/*.png
 results/**/*.pdf
 *.log
 !results/overnight/fixcheck/fix_mid_s0.log
+
+# notes, the results ledger and the generated folder READMEs stay local, only the root README is published
+*.md
+!/README.md

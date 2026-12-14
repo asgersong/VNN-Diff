@@ -3,7 +3,7 @@
   reject_blank_s0/2: VNN spread with empty images dropped first (label-free component count), more seeds
   det_rb_s0        : det UNet, Hal(x) with empty images dropped first, so the gate is applied to the baseline too
 VNN config = selection/configs.py MID; det config = overnight/recmid det_hal. Batches: micro_batch 64 (as selection/),
-sample_batch 200, posthoc_batch 100 (as recmid) because other users now share the dtl GPUs; speed and memory only.
+sample_batch 200, posthoc_batch 100 (as recmid) because other users now share the A40 GPUs; speed and memory only.
 Usage: python configs.py <arm>[_smoke]"""
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
 import json

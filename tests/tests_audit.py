@@ -298,8 +298,9 @@ def test_training_loop_bit_matches_original_trainer():
     from ddpm_torch.toy import Trainer
     seed = 5
     data = REAL[:3000]
-    orig_g8 = core.gaussian8
+    orig_g8, orig_ds = core.gaussian8, dict(core.DATASETS)
     core.gaussian8 = lambda n, seed: (data, MODES, SCOMP)
+    core.DATASETS["gaussian8"] = (core.gaussian8, orig_ds["gaussian8"][1])  # core.run reads data through DATASETS
     try:
         with tempfile.TemporaryDirectory() as d:
             core.run(dict(name="loop", param="eps", loss="native", seed=seed, evals=[2], n_samples=16,
@@ -307,6 +308,7 @@ def test_training_loop_bit_matches_original_trainer():
             ours = torch.load(os.path.join(d, "loop.pt"))
     finally:
         core.gaussian8 = orig_g8
+        core.DATASETS.clear(); core.DATASETS.update(orig_ds)
     torch.manual_seed(seed)
     model = Decoder(2, 128, 3)
     opt = torch.optim.Adam(model.parameters(), lr=1e-3, betas=(0.9, 0.999))

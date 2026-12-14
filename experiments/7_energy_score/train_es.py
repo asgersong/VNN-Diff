@@ -16,7 +16,7 @@ train.sample_and_score (VNN spread over cfg["K"] passes post hoc, plus Hal(x)).
 cfg: train.py's keys plus train_K, mse_weight, es_eps, init. Usage: python train_es.py '<json cfg>' <out_dir>
 """
 from vnndiff import layout  # folders of this repository, see vnndiff/layout.py
-layout.use("vnndiff/shapes", "experiments/3_image_vnn_detection/kpass_training")
+layout.use("vnndiff/shapes", "experiments/8_kpass_training/shapes")
 import json
 import os
 import sys

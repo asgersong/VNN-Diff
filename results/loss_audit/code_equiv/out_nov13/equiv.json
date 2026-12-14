@@ -1,0 +1,78 @@
+{
+ "config": {
+  "seed": 1,
+  "data": "/home/ashp/VNN-Diff/research/loss_audit/code_equiv/train256.npz",
+  "epochs": 1,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "lr": 0.0001,
+  "ema": 0.9995,
+  "n_samples": 4,
+  "sample_batch": 4,
+  "steps": 8,
+  "window": [
+   700,
+   850
+  ],
+  "posthoc": [
+   700,
+   850,
+   3
+  ],
+  "K": 2,
+  "model": "vnn",
+  "noise": "middle",
+  "learned_var": true,
+  "vlb_weight": 1.0,
+  "prior_kl": 0.01,
+  "prior_std": 0.3,
+  "save_every": 0,
+  "name": "equiv",
+  "traj_K": 0
+ },
+ "loss_curve": [
+  {
+   "epoch": 1,
+   "loss": 1.0199706554412842,
+   "vb": 0.014232049812562764,
+   "prior_kl": 0.9851701557636261,
+   "trunk_std": 0.31846455422540504,
+   "elapsed_s": 125.96265840530396
+  }
+ ],
+ "train_s": 126.29950261116028,
+ "peak_mem_gb": null,
+ "labels": {
+  "hall": 1.0,
+  "hall_px": 1.0,
+  "hall_cv": 1.0,
+  "blank": 0.0,
+  "unknown": 1.0,
+  "paper_code_hall": 0.25
+ },
+ "n_hall": 4,
+ "scores": {
+  "hal": {
+   "auroc": NaN,
+   "mean_hall": 0.4909888207912445,
+   "mean_in": NaN,
+   "median_hall": 0.48948168754577637,
+   "median_in": NaN
+  },
+  "spread": {
+   "auroc": NaN,
+   "mean_hall": 5.01902963634393e-09,
+   "mean_in": NaN,
+   "median_hall": 5.058418572900791e-09,
+   "median_in": NaN
+  },
+  "hal_traj": {
+   "auroc": NaN,
+   "mean_hall": 0.0,
+   "mean_in": NaN,
+   "median_hall": 0.0,
+   "median_in": NaN
+  }
+ },
+ "sample_s": 7.7020790576934814
+}

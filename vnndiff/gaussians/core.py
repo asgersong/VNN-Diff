@@ -347,7 +347,7 @@ class WandbLog:
         import wandb
         self.wandb = wandb
         self.run = wandb.init(project=cfg.get("wandb_project", "vnn_param_study"),
-                              entity=cfg.get("wandb_entity", "asgersong-aarhus-university"),
+                              entity=cfg.get("wandb_entity"),
                               name=cfg["name"], group=cfg.get("wandb_group"), config=cfg, reinit=True)
 
     def train(self, ep, stats):

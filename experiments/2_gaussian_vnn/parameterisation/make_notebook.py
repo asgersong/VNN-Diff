@@ -244,7 +244,7 @@ md(N.SHAPE)
 md(r"""
 ### 7d. Scaling up: Gaussian25, the paper's main dataset
 
-The same designs at the paper's recipe: 25 modes on a 5×5 grid, 100,000 training points, batch 10,000, **10,000 epochs**, 100,000 samples per evaluation, 3 seeds each. For reference, the row "original authors' model" uses generation-0 samples from all 8 of the original authors' own gaussian25 trainings in `external/…/chkpts`. Every run in this section is logged to Weights & Biases: project [`vnn_param_study`](https://wandb.ai/asgersong-aarhus-university/vnn_param_study), grouped as `gaussian25/<design>`.
+The same designs at the paper's recipe: 25 modes on a 5×5 grid, 100,000 training points, batch 10,000, **10,000 epochs**, 100,000 samples per evaluation, 3 seeds each. For reference, the row "original authors' model" uses generation-0 samples from all 8 of the original authors' own gaussian25 trainings in `external/…/chkpts`. Every run in this section is logged to Weights & Biases: project `vnn_param_study`, grouped as `gaussian25/<design>`.
 """)
 code(r"""
 real25, modes25, s25 = gaussian25(100000, seed=0)

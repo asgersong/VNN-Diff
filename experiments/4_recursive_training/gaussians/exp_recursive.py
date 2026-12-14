@@ -41,6 +41,7 @@ N_SAMPLE, N_KEEP, K, GENERATIONS = 102_500, 100_000, 16, 5
 MODELS = {"det": dict(param="eps", loss="native"), "vnn": dict(P.VNN, **P.PRIOR)}
 ARMS = [("det", "random"), ("det", "hal"), ("vnn", "random"), ("vnn", "hal"), ("vnn", "spread")]
 SCORE = {"hal": "aithal_x0|t<=8", "spread": "x0_spread|t<=8"}
+TRAIN = {"det": ["run_one.py"], "vnn": ["vnn_model.py"]}  # training command per model (exp_recursive_kpass.py adds one)
 
 
 def train_cfg(m, s, g, name, data_file=None, epochs=10000, n_data=None):
@@ -103,9 +104,9 @@ def generation(m, filt, s, g, d, epochs, n_sample, n_keep, gpu, n_data=None):
                 time.sleep(60)
     if not os.path.exists(npz + ".json"):
         if not os.path.exists(pt):
-            script = "vnn_model.py" if m == "vnn" else "run_one.py"
+            cmd = TRAIN[m]
             with open(os.path.join(gdir, "logs", name + ".log"), "w") as fh:
-                subprocess.run([PY, "-u", layout.script(script), json.dumps(cfg), gdir], env=env,
+                subprocess.run([PY, "-u", layout.script(cmd[0]), *cmd[1:], json.dumps(cfg), gdir], env=env,
                                stdout=fh, stderr=subprocess.STDOUT, cwd=HERE, check=True)
         with open(os.path.join(gdir, "logs", name + "_score.log"), "w") as fh:
             subprocess.run([PY, "-u", os.path.abspath(__file__), "--score", pt, js, npz, str(n_sample)], env=env,

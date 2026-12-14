@@ -156,7 +156,7 @@ The Gaussian8 conclusions replicate.
 
 **An open observation.** Adding a learned variance head to a *deterministic* ε-model makes its modes narrower (0.64×) and its KL worse (0.70 against 0.37 with fixed variance). The *VNN* with the same heads does not show this (KL 0.33), and the trunk-noise-off VNN sits in between (0.62). The VNN's live noise therefore appears to act as a useful regulariser. We have not yet tested why.
 
-**W&B.** All 21 gaussian25 runs, plus the Gaussian8 VNN runs, are in project `vnn_param_study` (entity `asgersong-aarhus-university`), grouped `gaussian25/<design>` and `gaussian8/<design>`. Each run logs training losses, in-support / KL / mode coverage at every evaluation, ε-error by timestep, variance calibration and a sample scatter.
+**W&B.** All 21 gaussian25 runs, plus the Gaussian8 VNN runs, are in project `vnn_param_study` , grouped `gaussian25/<design>` and `gaussian8/<design>`. Each run logs training losses, in-support / KL / mode coverage at every evaluation, ε-error by timestep, variance calibration and a sample scatter.
 """
 
 ONEPASS_SAMPLES = r"""

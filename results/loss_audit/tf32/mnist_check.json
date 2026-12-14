@@ -1,0 +1,25 @@
+{
+ "vnn_mid_s0": {
+  "gpu": "NVIDIA A40",
+  "n": 2000,
+  "noise": "mid",
+  "stored": {
+   "spread_mean": 0.005403752438724041,
+   "hal_mean": 0.023828543722629547
+  },
+  "tf32_on": {
+   "spread_mean": 0.005395407322794199,
+   "hal_mean": 0.023779703304171562,
+   "corr_spread_stored": 0.9534280166891415,
+   "corr_hal_stored": 0.8021699972845275
+  },
+  "tf32_off": {
+   "spread_mean": 0.005394465755671263,
+   "hal_mean": 0.02378075383603573,
+   "corr_spread_stored": 0.9534170567627501,
+   "corr_hal_stored": 0.8021769245608261
+  },
+  "corr_spread_on_off": 0.9999996250590686,
+  "spearman_spread_on_off": 0.9999983424995847
+ }
+}

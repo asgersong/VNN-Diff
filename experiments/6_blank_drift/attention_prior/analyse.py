@@ -1,4 +1,4 @@
-"""Per-generation metrics for the mid_ap_spread arm (mirrored from dtl into ap_recursion/mirror/) and the mid_spread
+"""Per-generation metrics for the mid_ap_spread arm (mirrored from the A40 server into ap_recursion/mirror/) and the mid_spread
 seeds 0-4 at the same generation. g0 is generation 1 in the paper's counting (the model trained on real data).
 Metrics: our hallucination label, the authors' logged ratio (lab_paper_code_hall, counts blanks), blank rate,
 0/1/2/3/4+ shape-count distribution (sum of lab_px, as blank_mitigation/data/shape_counts.json), TV to training
